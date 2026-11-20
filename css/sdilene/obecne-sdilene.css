@@ -168,8 +168,8 @@ img {
     cursor: not-allowed;
 }
 
-.z-index-maly {
-    z-index: -1000;
+.oddelovac-pribehu {
+    object-fit: cover;
 }
 
 /*Stránka akcí*/
