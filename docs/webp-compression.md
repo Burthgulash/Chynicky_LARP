@@ -2,6 +2,8 @@
 
 Aktuální katalog odkazuje i u OS2-27 až OS2-29 na původní JPEG z historie repozitáře. Následující měření popisují dřívější stav.
 
+Galerie nyní používají WebP náhledy široké 600 px pro karty o šířce nejvýše 300 px. První tři náhledy alba Ozvěny stínů mají dohromady 1 182 842 → 279 446 bajtů (před zmenšením → po zmenšení), u druhého alba 1 238 186 → 169 040 bajtů. Ruční galerie ubytování používá stejné náhledy jako katalog Perninku. Při zvětšení se načte původní JPEG.
+
 Při sloučení PR #49 dne 6. 11. 2026 se všech 13 JPEG originálů a 13 WebP náhledů PER přesunulo do `assets/per-foto/`. Jejich obsah zůstal stejný; cesty `assets/O.S.2-img/` v tomto historickém měření a jeho CSV označují původní umístění.
 
 Bylo vyzkoušeno 68 existujících WebP fotografií a převedeno všech 13 JPEG fotografií Per1 až Per13 z `assets/O.S.2-img/`. Vyměnilo se 63 existujících WebP; pět dalších zůstalo původních, protože nová verze byla větší nebo ušetřila méně než 5 %. Ikony, ilustrace, `LALOK/` a ostatní obrázky v jiných formátech se neměnily.
