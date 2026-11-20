@@ -144,15 +144,17 @@ class SiteMenu extends HTMLElement {
     this.inert = !open;
     trigger?.setAttribute("aria-expanded", String(open));
     if (open) {
-      document.addEventListener("click", this.onOutsideClick);
+      document.addEventListener("click", this.onOutsideInteraction);
+      document.addEventListener("focusin", this.onOutsideInteraction);
       document.addEventListener("keydown", this.onKeyDown);
     } else {
-      document.removeEventListener("click", this.onOutsideClick);
+      document.removeEventListener("click", this.onOutsideInteraction);
+      document.removeEventListener("focusin", this.onOutsideInteraction);
       document.removeEventListener("keydown", this.onKeyDown);
     }
   }
 
-  onOutsideClick = (event) => {
+  onOutsideInteraction = (event) => {
     const trigger = this.closest("site-header")?.querySelector(".menu-toggle");
     if (!this.contains(event.target) && !trigger?.contains(event.target))
       this.setOpen(false);

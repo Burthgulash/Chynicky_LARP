@@ -39,6 +39,8 @@ Hlavička musí běžet před registrací menu, aby existovalo `<site-menu id="s
 
 Všech 13 stránek se společnou hlavičkou nyní používá pořadí výše a jediný import motivu, včetně Přes hřebeny. Motiv iframe nepotřebuje. `LALOK/`, prázdná stránka míst a přesměrování ze starých vstupních a mobilních adres společné menu nepoužívají.
 
+Při přechodu tabulátorem z otevřeného menu do obsahu stránky se panel zavře. Fokus zůstane na nově vybraném prvku.
+
 ## Rozložení a změny velikosti
 
 Hlavička je pevná nahoře a má `max-width: 100vw`. Nemá breakpoint pro mobil a počítač. Obrázek menu má vždy 70 × 70 CSS pixelů a od textu zbývá nejméně 12 px.
