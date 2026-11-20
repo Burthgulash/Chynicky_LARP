@@ -1,4 +1,5 @@
 import { data } from "./kalendar-data.js";
+import { odkazNaDetail } from "../odkaz-na-detail.js";
 
 document.querySelector(".kalendar-akci2").innerHTML = data.map((event, index) => {
   const dates = event.datum.map((date) => `<p class="datum-left">${date}</p>`).join("");
@@ -13,7 +14,7 @@ document.querySelector(".kalendar-akci2").innerHTML = data.map((event, index) =>
   return `
     <div class="akce-container">
       <div class="akce-popis">
-        <a href="${event.link}" class="akce-tlacitko">${event.nazev}</a>
+        ${odkazNaDetail(event.link, event.nazev, "akce-tlacitko")}
         <div class="datumy">
           <p class="datum-right">Datum :</p>
           <div class="moznost">${dates}</div>
@@ -27,7 +28,7 @@ document.querySelector(".kalendar-akci2").innerHTML = data.map((event, index) =>
                    <h2>Místo</h2>
                    <p>${place}</p>
                    <iframe class="mini-map" src="${mapUrl}" title="Mapa místa ${place}" loading="lazy"></iframe>
-                   <a href="${event.link}">Více info na stránce ${event.nazev}</a>
+                   ${odkazNaDetail(event.link, `Více info na stránce ${event.nazev}`)}
                  </div>`
               : `<p class="datum-left">${place}</p>`}
           </div>` : ""}

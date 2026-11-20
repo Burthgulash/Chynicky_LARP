@@ -1,9 +1,10 @@
 import { data } from "./navody-hlavni-data.js";
+import { odkazNaDetail } from "../odkaz-na-detail.js";
 
 document.querySelector(".kalendar-akci2").innerHTML = data.map((item) => `
   <div class="akce-container">
     <div class="akce-popis">
-      <a href="${item.link}" class="akce-tlacitko">${item.nazev}</a>
+      ${odkazNaDetail(item.link, item.nazev, "akce-tlacitko")}
       <div class="datumy">
         <p class="datum-right">Přibližné náklady :</p>
         <div class="moznost">
