@@ -2,7 +2,7 @@
 
 Informační web pro naše LARPy: termíny akcí, informace pro hráče, příběhy a fotky. LARP je hra, ve které účastníci naživo hrají své postavy.
 
-Web tvoří obyčejné HTML, CSS a JavaScript, bez frameworku, backendu nebo buildu. Obsah upravíš přímo v souborech. Hlavní stránka je `kalendar-akci/index.html`; v kořeni `index.html` není.
+Web tvoří obyčejné HTML, CSS a JavaScript, bez frameworku, backendu nebo buildu. Obsah upravíš přímo v souborech. Kořenový `index.html` přesměruje návštěvníka na hlavní stránku `kalendar-akci/index.html`.
 
 [Otevřít web na GitHub Pages](https://burthgulash.github.io/Chynicky_LARP/kalendar-akci/index.html)
 

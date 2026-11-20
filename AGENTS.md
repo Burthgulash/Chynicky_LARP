@@ -12,7 +12,7 @@ Platí pro celý repozitář. Piš vysvětlení a dokumentaci česky, srozumitel
 ## Základ projektu
 
 - Jde o statický web z HTML, CSS a běžného JavaScriptu. Není tu framework, backend, databáze, `package.json`, správce balíčků ani build.
-- Vstup je `kalendar-akci/index.html`, nikoli `index.html` v kořeni. Web je určený pro GitHub Pages pod `/Chynicky_LARP/`.
+- Kořenový `index.html` přesměrovává na `kalendar-akci/index.html`. Web je určený pro GitHub Pages pod `/Chynicky_LARP/`.
 - Pro náhled použij HTTP server; `file://` nefunguje spolehlivě s moduly. Příkaz a omezení lokálního náhledu jsou v README.
 - Node.js 22+ je volitelný pro kontrolu syntaxe. Pro běh webu ho návštěvník nepotřebuje. Složka `tests/` byla na přání autora odstraněna; bez nového zadání testy neobnovuj.
 
