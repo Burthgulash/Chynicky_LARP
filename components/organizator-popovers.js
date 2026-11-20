@@ -49,12 +49,16 @@ class OrganizatorPopover extends HTMLElement {
 
     this.innerHTML = `
       <div class="popover" popover id="${organizer.id}">
-        <img class="foto" src="${organizer.image}" alt="icon" width="150px">
+        <img class="foto" alt="icon" width="150px">
         <h2>${organizer.title}</h2>
         <h3>${organizer.description}</h3>
         <a href="${organizerInfoUrl}">Více info na O nás</a>
       </div>
     `;
+    const popover = this.querySelector("[popover]");
+    popover.addEventListener("beforetoggle", () => {
+      popover.querySelector("img").src = organizer.image;
+    }, { once: true });
   }
 }
 
