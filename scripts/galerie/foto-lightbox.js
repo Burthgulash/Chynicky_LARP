@@ -12,19 +12,21 @@ const lightboxImg = document.getElementById("zvetsene-img");
 const closeBtn = document.getElementById("closeBtn");
 const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
+const touchControls = window.matchMedia("(pointer: coarse) and (hover: none)");
 let images = [];
 let currentIndex = 0;
 let returnFocus;
 let previousOverflow = "";
 
-function showImage(index, direction = null) {
+function showImage(index, step = 0) {
     if (images.length === 0) return;
     const wasHidden = lightbox.classList.contains("hidden");
     lightboxImg.classList.remove("slide-left", "slide-right");
+    lightboxImg.onload = () => preloadImages(index, step || 1);
     lightboxImg.src = images[index].parentElement.href;
     lightboxImg.alt = images[index].alt;
-    if (direction === "left") lightboxImg.classList.add("slide-left");
-    if (direction === "right") lightboxImg.classList.add("slide-right");
+    if (step > 0) lightboxImg.classList.add("slide-left");
+    if (step < 0) lightboxImg.classList.add("slide-right");
     currentIndex = index;
     lightbox.classList.remove("hidden");
     if (wasHidden) {
@@ -32,7 +34,6 @@ function showImage(index, direction = null) {
         closeBtn.focus();
     }
     document.body.style.overflow = "hidden";
-    preloadImages(index);
 }
 
 // Delegace funguje i po vytvoření náhledů a po změně filtru.
@@ -49,7 +50,7 @@ document.addEventListener("click", event => {
 
 function moveImage(step) {
     if (images.length === 0) return;
-    showImage((currentIndex + step + images.length) % images.length, step > 0 ? "left" : "right");
+    showImage((currentIndex + step + images.length) % images.length, step);
 }
 
 closeBtn.addEventListener("click", hideLightbox);
@@ -83,8 +84,16 @@ window.addEventListener("keydown", event => {
     }
 });
 
-function preloadImages(index) {
+function preloadImages(index, step) {
+    if (images.length < 2) return;
+    if (touchControls.matches) {
+        const neighbor = (index + step + images.length) % images.length;
+        const img = new Image();
+        img.src = images[neighbor].parentElement.href;
+        return;
+    }
     for (let i = Math.max(0, index - 3); i <= Math.min(images.length - 1, index + 3); i++) {
+        if (i === index) continue;
         const img = new Image();
         img.src = images[i].parentElement.href;
     }
@@ -92,6 +101,7 @@ function preloadImages(index) {
 
 export function hideLightbox() {
     if (lightbox.classList.contains("hidden")) return;
+    lightboxImg.onload = null;
     lightbox.classList.add("hidden");
     document.body.style.overflow = previousOverflow;
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
