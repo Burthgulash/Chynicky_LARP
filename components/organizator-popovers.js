@@ -49,7 +49,7 @@ class OrganizatorPopover extends HTMLElement {
 
     this.innerHTML = `
       <div class="popover" popover id="${organizer.id}">
-        <img class="foto" alt="icon" width="150px">
+        <img class="foto" alt="${organizer.id} v kostýmu" width="150px">
         <h2>${organizer.title}</h2>
         <h3>${organizer.description}</h3>
         <a href="${organizerInfoUrl}">Více info na O nás</a>
