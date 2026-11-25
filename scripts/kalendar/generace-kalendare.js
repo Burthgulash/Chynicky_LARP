@@ -1,5 +1,5 @@
 import { data } from "./kalendar-data.js";
-import { odkazNaDetail } from "../odkaz-na-detail.js";
+import { nazevKarty, odkazNaDetail } from "../odkaz-na-detail.js";
 
 document.querySelector(".kalendar-akci2").innerHTML = data.map((event, index) => {
   const dates = event.datum.map((date) => `<p class="datum-left">${date}</p>`).join("");
@@ -14,7 +14,7 @@ document.querySelector(".kalendar-akci2").innerHTML = data.map((event, index) =>
   return `
     <div class="akce-container">
       <div class="akce-popis">
-        ${odkazNaDetail(event.link, event.nazev, "akce-tlacitko")}
+        ${nazevKarty(event.link, event.nazev)}
         <div class="datumy">
           <p class="datum-right">Datum :</p>
           <div class="moznost">${dates}</div>

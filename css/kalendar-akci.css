@@ -39,6 +39,10 @@ p {
     font-family: "Roboto", Arial, sans-serif;
 }
 
+.pripravovany-detail {
+    text-align: center;
+}
+
 /*pro tlacitko na jinou akci*/
 .kalendar-akci2 .akce-tlacitko {
     display: inline-block;
