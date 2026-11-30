@@ -35,11 +35,13 @@ document.querySelector(".kalendar-akci2").innerHTML = data
               mapUrl
                 ? `<button class="datum-left misto-btn" popovertarget="${placeId}">${place}</button>
                  <div class="popover" popover id="${placeId}">
-                   <button type="button" class="zavrit-popover" popovertarget="${placeId}" popovertargetaction="hide" autofocus>Zavřít</button>
+                   <button type="button" class="zavrit-popover" popovertarget="${placeId}" popovertargetaction="hide" aria-label="Zavřít mapu" autofocus></button>
                    <h2>Místo</h2>
-                   <p>${place}</p>
-                   <iframe class="mini-map" src="${mapUrl}" title="Mapa místa ${place}" loading="lazy"></iframe>
-                   ${odkazNaDetail(event.link, `Více info na stránce ${event.nazev}`)}
+                   <div class="popover-obsah">
+                     <p>${place}</p>
+                     <iframe class="mini-map" src="${mapUrl}" title="Mapa místa ${place}" loading="lazy"></iframe>
+                     ${odkazNaDetail(event.link, `Více info na stránce ${event.nazev}`)}
+                   </div>
                  </div>`
                 : `<p class="datum-left">${place}</p>`
             }

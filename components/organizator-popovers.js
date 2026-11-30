@@ -53,11 +53,13 @@ class OrganizatorPopover extends HTMLElement {
 
     this.innerHTML = `
       <div class="popover" popover id="${organizer.id}">
-        <button type="button" class="zavrit-popover" popovertarget="${organizer.id}" popovertargetaction="hide" autofocus>Zavřít</button>
+        <button type="button" class="zavrit-popover" popovertarget="${organizer.id}" popovertargetaction="hide" aria-label="Zavřít profil" autofocus></button>
         <img class="foto" alt="${organizer.id} v kostýmu" width="150px">
-        <h2>${organizer.title}</h2>
-        <h3>${organizer.description}</h3>
-        <a href="${organizerInfoUrl}">Více info na O nás</a>
+        <div class="popover-obsah">
+          <h2>${organizer.title}</h2>
+          <h3>${organizer.description}</h3>
+          <a href="${organizerInfoUrl}">Více info na O nás</a>
+        </div>
       </div>
     `;
     const popover = this.querySelector("[popover]");

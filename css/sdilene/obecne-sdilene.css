@@ -141,15 +141,50 @@ a,
   color: var(--text-clr);
 }
 
+.popover:popover-open {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, max-content) minmax(
+      44px,
+      1fr
+    );
+  column-gap: 8px;
+}
+
+.popover > :is(.foto, h2) {
+  grid-area: 1 / 2;
+}
+
+.popover-obsah {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
 .zavrit-popover {
-  display: block;
+  grid-area: 1 / 3 / 3 / 4;
+  place-self: start;
   position: sticky;
   top: 0;
   z-index: 1;
-  margin-inline-start: auto;
-  min-height: 44px;
-  padding-inline: 1em;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--bg-accent-clr);
+  color: inherit;
   cursor: pointer;
+}
+
+.zavrit-popover::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: url("../../assets/Ikony-img/close.svg") center / contain no-repeat;
+}
+
+.zavrit-popover:hover {
+  background-color: var(--bg-clr);
 }
 
 organizator-popover .foto {
