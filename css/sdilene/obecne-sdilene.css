@@ -1,5 +1,6 @@
 :root {
     color-scheme: dark light;
+    scroll-padding-top: calc(var(--site-header-height, 0px) + 8px);
     --background-color-dark: hsl(0, 0%, 4%);
     --background-color-light: hsl(0, 0%, 86%);
     --background-color-light-accent: hsl(0, 0%, 92%);

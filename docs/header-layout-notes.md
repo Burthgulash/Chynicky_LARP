@@ -54,7 +54,7 @@ grid-template-columns:
 
 Text zabírá druhý sloupec, menu je u pravého okraje třetího. První sloupec je prázdný. Při dostatku místa mají krajní sloupce stejnou šířku a text je uprostřed celé hlavičky. Na úzké obrazovce pravý sloupec zachová 82 px, levý se zmenší až na nulu a text se zalomí. `min-width: 0` a `overflow-wrap: anywhere` brání přetékání dlouhého textu.
 
-`ResizeObserver` sleduje výšku vnitřního `<header>` a zapisuje ji do `--site-header-height` na `<body>`. Společné CSS používá `padding-top: var(--site-header-height, 100px)`. Odsazení reaguje na zalomení textu, změnu atributů nebo písma. JavaScript nepřepočítává vodorovné rozložení.
+`ResizeObserver` sleduje výšku vnitřního `<header>` a zapisuje ji do `--site-header-height` na `<html>`. Kořen stránky při posunu k vybranému odkazu ponechá místo pro hlavičku a dalších 8 px. Společné CSS používá `padding-top: var(--site-header-height, 100px)`. Odsazení reaguje na zalomení textu, změnu atributů nebo písma. JavaScript nepřepočítává vodorovné rozložení.
 
 Komponenty vytvoří vnitřní DOM jen jednou. Změna atributu hlavičky upraví pouze příslušný text nebo obrázek; změna šířky neobnovuje menu. Při změně šířky nebo nadpisu zůstávají otevřený panel, tlačítko tématu i listenery zachované. Při odpojení hlavičky se pozorování ukončí a proměnná výšky odstraní. Menu při odpojení zavře panel a odebere listenery dokumentu; po opětovném připojení zachová své uzly a obsluhu ovládacích prvků. Hlavička při opětovném připojení znovu použije své atributy, včetně počátečního `image`; zdroj obrázku menu tedy může přepsat i ve světlém motivu.
 

@@ -10,7 +10,7 @@ class SiteHeader extends HTMLElement {
 
   disconnectedCallback() {
     this.resizeObserver.disconnect();
-    document.body.style.removeProperty("--site-header-height");
+    document.documentElement.style.removeProperty("--site-header-height");
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -60,7 +60,7 @@ class SiteHeader extends HTMLElement {
 
   updatePageOffset() {
     // CSS handles horizontal layout; only the fixed header's height needs JS.
-    document.body.style.setProperty(
+    document.documentElement.style.setProperty(
       "--site-header-height",
       `${this.querySelector("header").getBoundingClientRect().height}px`,
     );
