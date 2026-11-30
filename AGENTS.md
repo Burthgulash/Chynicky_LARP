@@ -57,6 +57,7 @@ Platí pro celý repozitář. Piš vysvětlení a dokumentaci česky, srozumitel
 - Nevytvářej obecný renderer, konfigurační systém, továrnu či další komponentu jen pro možnost budoucího rozšíření. Dva krátké renderery mohou zůstat samostatné.
 - Karty generuj podle existujícího vzoru `map(...).join("")` s jedním zápisem do cílového kontejneru. Pro navigaci použij odkaz; nevkládej tlačítko do odkazu.
 - Odstraňuj prokazatelně nepoužívaný kód, debug výpisy a zakomentované pokusy. Nemaž obsah jen podle názvu; na `LALOK/` skutečně vedou odkazy.
+- Pro formátování kódu používej Prettier.
 - Nespojuj malou opravu s plošným přeformátováním, přejmenováním složek nebo přepisem architektury.
 - Skutečný vědomý kompromis s omezením označ krátkým `ponytail:` komentářem, který řekne omezení a kdy ho změnit. Běžný jednoduchý kód nepotřebuje obhajobu.
 
