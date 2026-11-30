@@ -148,22 +148,6 @@ p {
     display: flex;
 }
 
-@media (max-width: 500px) {
-    .archiv-akci .akce-container {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .archiv-akci .akce-popis {
-        gap: 0.75rem;
-    }
-
-    .archiv-akci .akce-obrazek {
-        height: 8rem;
-        margin: 0;
-    }
-}
-
 @media only screen and (max-width: 800px) {
     .kalendar-akci2 {
         grid-template-columns: 1fr;
