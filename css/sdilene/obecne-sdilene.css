@@ -1,66 +1,66 @@
 :root {
-    color-scheme: dark light;
-    scroll-padding-top: calc(var(--site-header-height, 0px) + 8px);
-    --background-color-dark: hsl(0, 0%, 4%);
-    --background-color-light: hsl(0, 0%, 86%);
-    --background-color-light-accent: hsl(0, 0%, 92%);
-    --background-color-dark-accent: hsl(0, 0%, 10%);
-    --text-color-dark: white;
-    --text-color-light: black;
-    --bg-clr: hsl(0, 0%, 4%);
-    --bg-accent-clr: hsl(0, 0%, 14%);
-    --text-clr: white;
-    /* URL v proměnné se vyhodnotí vůči menu/menu.css, kde se použije. */
-    --nav-img: url(../../../assets/Nav.panel/temný%20les%203.jpg);
-    --nav-img-light: url(../../../assets/Nav.panel/IMG_6357.webp);
-    --nav-img-dark: url(../../../assets/Nav.panel/temný%20les%203.jpg);
+  color-scheme: dark light;
+  scroll-padding-top: calc(var(--site-header-height, 0px) + 8px);
+  --background-color-dark: hsl(0, 0%, 4%);
+  --background-color-light: hsl(0, 0%, 86%);
+  --background-color-light-accent: hsl(0, 0%, 92%);
+  --background-color-dark-accent: hsl(0, 0%, 10%);
+  --text-color-dark: white;
+  --text-color-light: black;
+  --bg-clr: hsl(0, 0%, 4%);
+  --bg-accent-clr: hsl(0, 0%, 14%);
+  --text-clr: white;
+  /* URL v proměnné se vyhodnotí vůči menu/menu.css, kde se použije. */
+  --nav-img: url(../../../assets/Nav.panel/temný%20les%203.jpg);
+  --nav-img-light: url(../../../assets/Nav.panel/IMG_6357.webp);
+  --nav-img-dark: url(../../../assets/Nav.panel/temný%20les%203.jpg);
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Obecné nastavení stránky */
 body {
-    /* background-color: light-dark(rgb(219, 219, 219),rgb(10, 10, 10)); */
-    /* color: light-dark(white,black); */
-    background-color: var(--bg-clr);
-    color: var(--text-clr);
-    width: 100%;
-    margin: 0;
-    font-family: 'Times New Roman', Times, serif;
-    padding-top: var(--site-header-height, 100px);
+  /* background-color: light-dark(rgb(219, 219, 219),rgb(10, 10, 10)); */
+  /* color: light-dark(white,black); */
+  background-color: var(--bg-clr);
+  color: var(--text-clr);
+  width: 100%;
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  padding-top: var(--site-header-height, 100px);
 }
 
 /*nastaveni pro light a dark mode*/
 body.light {
-    --bg-clr: var(--background-color-light);
-    --text-clr: var(--text-color-light);
-    --bg-accent-clr: var(--background-color-light-accent);
-    --nav-img: var(--nav-img-light);
+  --bg-clr: var(--background-color-light);
+  --text-clr: var(--text-color-light);
+  --bg-accent-clr: var(--background-color-light-accent);
+  --nav-img: var(--nav-img-light);
 }
 
 body.dark {
-    --bg-clr: var(--background-color-dark);
-    --text-clr: var(--text-color-dark);
-    --bg-accent-clr: var(--background-color-dark-accent);
-    --nav-img: var(--nav-img-dark);
+  --bg-clr: var(--background-color-dark);
+  --text-clr: var(--text-color-dark);
+  --bg-accent-clr: var(--background-color-dark-accent);
+  --nav-img: var(--nav-img-dark);
 }
 
 .center {
-    text-align: center;
+  text-align: center;
 }
 
 button {
-    background-color: hsl(0, 0%, 37%);
-    padding: 3px 8px;
-    border: none;
-    border-radius: 5px;
-    color: white;
+  background-color: hsl(0, 0%, 37%);
+  padding: 3px 8px;
+  border: none;
+  border-radius: 5px;
+  color: white;
 }
 
 button:hover {
-    background-color: hsl(0, 0%, 47%);
+  background-color: hsl(0, 0%, 47%);
 }
 
 /*RŮZNÉ STYLY PRO TEXT/PISMO MOŽNA SMAZAT NEBO ZMĚNIT*/
@@ -69,172 +69,166 @@ button:hover {
 
 /* písmo */
 h4 {
-    font-style: oblique;
-    margin-top: -7px;
-
+  font-style: oblique;
+  margin-top: -7px;
 }
 
 h3 {
-    padding-top: 0;
-    margin-top: 0;
-
-
+  padding-top: 0;
+  margin-top: 0;
 }
 
 h1 {
-    font-size: 33px;
-    margin-top: 3px;
+  font-size: 33px;
+  margin-top: 3px;
 }
 
 .nadpis {
-    margin-top: 5px;
-    margin-bottom: 0px;
+  margin-top: 5px;
+  margin-bottom: 0px;
 }
 
 .italic {
-    font-style: italic;
+  font-style: italic;
 }
 
 .nahoru {
-    margin-top: -120px;
-    position: relative;
+  margin-top: -120px;
+  position: relative;
 }
 
 .nahoru2 {
-    margin-top: -100px !important;
-
+  margin-top: -100px !important;
 }
 
 .dolu {
-    margin-top: 120px;
-    position: relative;
+  margin-top: 120px;
+  position: relative;
 }
 
 .bez-mezer {
-    margin-top: 0;
-    padding-top: 0;
-    line-height: 1;
+  margin-top: 0;
+  padding-top: 0;
+  line-height: 1;
 }
 
 body.light a {
-    color: #36c;
+  color: #36c;
 }
 
 body.light .link {
-    color: #36c;
+  color: #36c;
 }
 
 a,
 .link {
-    color: #00ffff;
+  color: #00ffff;
 }
-
-
 
 /* skibidi ikony*/
 .info0 {
-    width: 100%;
+  width: 100%;
 }
 
 :popover-open {
-    width: min(600px, calc(100% - 2rem));
-    max-height: calc(100dvh - 2rem);
-    overflow: auto;
-    background-color: var(--bg-accent-clr);
-    text-align: center;
-    border: 1px solid #ccc;
-    padding: 15px;
-    color: var(--text-clr);
+  width: min(600px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background-color: var(--bg-accent-clr);
+  text-align: center;
+  border: 1px solid #ccc;
+  padding: 15px;
+  color: var(--text-clr);
 }
 
 .zavrit-popover {
-    display: block;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin-inline-start: auto;
-    min-height: 44px;
-    padding-inline: 1em;
-    cursor: pointer;
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding-inline: 1em;
+  cursor: pointer;
 }
 
 organizator-popover .foto {
-    width: 150px;
-    max-width: 100%;
-    height: auto;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
 }
 
 /*Oddělovátko Polski*/
 .show {
-    display: block !important;
+  display: block !important;
 }
 
 img {
-    user-select: none;
+  user-select: none;
 }
 
 .disabled {
-    cursor: not-allowed;
+  cursor: not-allowed;
 }
 
 .pribeh-text {
-    max-width: 70ch;
-    margin-inline: auto;
-    padding-inline: 1rem;
-    text-align: start;
-    line-height: 1.55;
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  text-align: start;
+  line-height: 1.55;
 }
 
 .oddelovac-pribehu {
-    object-fit: cover;
+  object-fit: cover;
 }
 
 /*Stránka akcí*/
 
 .pravidla {
-    color: var(--text-clr);
-    padding: 1em;
-    background-color: var(--bg-accent-clr);
+  color: var(--text-clr);
+  padding: 1em;
+  background-color: var(--bg-accent-clr);
 }
 
 .pravidla-link {
-    /* display: inline-block; */
-    padding: 1em;
-    background-color: var(--bg-accent-clr);
-    margin: 5px;
-    border-radius: 7px;
+  /* display: inline-block; */
+  padding: 1em;
+  background-color: var(--bg-accent-clr);
+  margin: 5px;
+  border-radius: 7px;
 }
 
 .pravidla-links-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 3em;
-    margin-top: 15px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 3em;
+  margin-top: 15px;
 }
 
 .prihlasit {
-    color: aqua;
-    padding: 1em;
-    background-color: var(--bg-accent-clr);
-    display: inline-block;
-    /* font-size: 7px nevim co zkousis to bz bylo extreme maly*/
+  color: aqua;
+  padding: 1em;
+  background-color: var(--bg-accent-clr);
+  display: inline-block;
+  /* font-size: 7px nevim co zkousis to bz bylo extreme maly*/
 }
 
 .lalok {
-    color: var(--text-clr);
-    font-size: 8px;
+  color: var(--text-clr);
+  font-size: 8px;
 }
 
 /* Používané tloušťky textu */
 .bold-500 {
-    font-weight: 500;
+  font-weight: 500;
 }
 
 .bold-600 {
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .bold {
-    font-weight: bold;
+  font-weight: bold;
 }

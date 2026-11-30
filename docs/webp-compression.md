@@ -12,13 +12,13 @@ Bylo vyzkoušeno 68 existujících WebP fotografií a převedeno všech 13 JPEG 
 
 MB zde znamená 1 000 000 bajtů. Tabulka porovnává soubory fotografií před úpravou a jejich výsledné WebP. U PER je výchozí hodnota součet JPEG; JPEG originály se navíc zachovaly pro lightbox.
 
-| Sada | Počet | Před | Po | Úspora |
-| --- | ---: | ---: | ---: | ---: |
-| OS1 | 17 | 11,73 MB | 8,42 MB | 28,25 % |
-| OS2 | 29 | 13,97 MB | 9,66 MB | 30,89 % |
-| PER (`O.S.2-img`) | 13 | 2,26 MB | 1,20 MB | 46,84 % |
-| Ostatní WebP fotografie | 22 | 7,73 MB | 5,25 MB | 32,09 % |
-| Celkem | 81 | 35,70 MB | 24,53 MB | 31,29 % |
+| Sada                    | Počet |     Před |       Po |  Úspora |
+| ----------------------- | ----: | -------: | -------: | ------: |
+| OS1                     |    17 | 11,73 MB |  8,42 MB | 28,25 % |
+| OS2                     |    29 | 13,97 MB |  9,66 MB | 30,89 % |
+| PER (`O.S.2-img`)       |    13 |  2,26 MB |  1,20 MB | 46,84 % |
+| Ostatní WebP fotografie |    22 |  7,73 MB |  5,25 MB | 32,09 % |
+| Celkem                  |    81 | 35,70 MB | 24,53 MB | 31,29 % |
 
 Existující WebP fotografie samotné ušetřily 10,11 MB. Po přidání PER náhledů a zachování všech JPEG originálů je čistá úspora obrazových souborů v pracovním stromu 8,91 MB. Historické verze v Gitu tato změna nezmenšuje.
 

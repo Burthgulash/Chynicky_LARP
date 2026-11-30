@@ -14,7 +14,11 @@ class SiteHeader extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    if (this.isConnected && this.querySelector("header") && oldValue !== newValue) {
+    if (
+      this.isConnected &&
+      this.querySelector("header") &&
+      oldValue !== newValue
+    ) {
       this.updateContent(name);
     }
   }
@@ -44,7 +48,8 @@ class SiteHeader extends HTMLElement {
 
   updateContent(name) {
     if (!name || name === "title") {
-      this.querySelector("h1").textContent = this.getAttribute("title") || "LARP";
+      this.querySelector("h1").textContent =
+        this.getAttribute("title") || "LARP";
     }
     if (!name || name === "subtitle") {
       const subtitle = this.getAttribute("subtitle") || "";

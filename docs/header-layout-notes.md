@@ -4,14 +4,14 @@ Aktuální popis doplněn 6. 11. 2026 po přesunu odkazů na proběhlé akce do 
 
 ## Rozdělení práce
 
-| Soubor | Úloha |
-| --- | --- |
-| `components/site-header.js` | Definuje `<site-header>`, vytvoří hlavičku, tlačítko `.menu-toggle` a `<site-menu id="sideMenu">`, měří výšku hlavičky. |
-| `css/sdilene/menu/menu.css` | Rozložení hlavičky, obrázek menu, vysouvání panelu a podnabídky. |
-| `css/sdilene/obecne-sdilene.css` | Odsazení obsahu pod pevnou hlavičkou a proměnné pro témata. |
-| `scripts/generace-menu.js` | ES modul definující `<site-menu>`; sestaví DOM bez `innerHTML` a spravuje panel i podnabídky. |
-| `scripts/obecny.js` | Globální `toggleMenu()` delegující na komponentu, volitelná minimapa a easter egg. |
-| `scripts/light-modV2.js` | Importuje menu, přepíná téma a obrázky ikon a čte i ukládá volbu přímo v `localStorage`. |
+| Soubor                           | Úloha                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `components/site-header.js`      | Definuje `<site-header>`, vytvoří hlavičku, tlačítko `.menu-toggle` a `<site-menu id="sideMenu">`, měří výšku hlavičky. |
+| `css/sdilene/menu/menu.css`      | Rozložení hlavičky, obrázek menu, vysouvání panelu a podnabídky.                                                        |
+| `css/sdilene/obecne-sdilene.css` | Odsazení obsahu pod pevnou hlavičkou a proměnné pro témata.                                                             |
+| `scripts/generace-menu.js`       | ES modul definující `<site-menu>`; sestaví DOM bez `innerHTML` a spravuje panel i podnabídky.                           |
+| `scripts/obecny.js`              | Globální `toggleMenu()` delegující na komponentu, volitelná minimapa a easter egg.                                      |
+| `scripts/light-modV2.js`         | Importuje menu, přepíná téma a obrázky ikon a čte i ukládá volbu přímo v `localStorage`.                                |
 
 Hlavičku nyní používá 13 HTML stránek: kalendář, O nás, Příběhy, Návody, samostatná galerie, archiv a sedm detailů akcí (Hraniční tvrz, Návrat mocného, obě Ozvěny stínů, Přes hřebeny, Z Popelu Kalicha a Za linií). Každá má právě jeden `<site-header>` a jeden import modulu motivu. Komponenta používá běžný DOM bez Shadow DOM; společné CSS přímo styluje její obsah.
 

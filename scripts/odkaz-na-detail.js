@@ -5,6 +5,8 @@ export function odkazNaDetail(url, text, trida = "") {
 }
 
 export function nazevKarty(url, nazev) {
-  return odkazNaDetail(url, nazev, "akce-tlacitko") ||
-    `<div class="pripravovany-detail"><strong>${nazev}</strong><br><small>Detail se připravuje</small></div>`;
+  return (
+    odkazNaDetail(url, nazev, "akce-tlacitko") ||
+    `<div class="pripravovany-detail"><strong>${nazev}</strong><br><small>Detail se připravuje</small></div>`
+  );
 }

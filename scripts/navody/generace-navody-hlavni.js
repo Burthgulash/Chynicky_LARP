@@ -1,7 +1,9 @@
 import { data } from "./navody-hlavni-data.js";
 import { nazevKarty } from "../odkaz-na-detail.js";
 
-document.querySelector(".kalendar-akci2").innerHTML = data.map((item) => `
+document.querySelector(".kalendar-akci2").innerHTML = data
+  .map(
+    (item) => `
   <div class="akce-container">
     <div class="akce-popis">
       ${nazevKarty(item.link, item.nazev)}
@@ -20,4 +22,6 @@ document.querySelector(".kalendar-akci2").innerHTML = data.map((item) => `
       <img class="akce-obrazek" src="${item.obrazek}" alt="${item.nazev}"
         ${item.obrazek.endsWith("/questionmark.png") ? 'data-name="questionmark"' : ""}>
     </div>
-  </div>`).join("");
+  </div>`,
+  )
+  .join("");

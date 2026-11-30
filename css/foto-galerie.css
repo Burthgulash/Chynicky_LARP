@@ -1,44 +1,44 @@
 .filtrovani {
-    /* display: flex;
+  /* display: flex;
     flex-wrap: wrap;
     justify-content: right;
     align-items: center;
     gap: 10px; */
-    text-align: right;
-    margin-right: 3%;
-    margin-top: 50px;
+  text-align: right;
+  margin-right: 3%;
+  margin-top: 50px;
 }
 
 .filtrovani select {
-    color: white;
-    width: 130px;
-    height: 30px;
-    padding: 5px;
-    border-radius: 5px;
-    border: none;
-    background-color: #696969;
-    user-select: none;
+  color: white;
+  width: 130px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  background-color: #696969;
+  user-select: none;
 }
 
 .filtrovani button {
-    color: white;
-    width: 85px;
-    height: 30px;
-    padding: 5px;
-    border-radius: 5px;
-    border: none;
-    background-color: #696969;
-    user-select: none;
+  color: white;
+  width: 85px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  background-color: #696969;
+  user-select: none;
 }
 
 .foto-galerie {
-    margin-top: 20px !important;
+  margin-top: 20px !important;
 }
 
 h3 {
-    margin-top: 30px !important;
-    color: white;
-    font-size: 20px;
-    text-align: center;
-    font-family: 'Times New Roman', Times, serif;
+  margin-top: 30px !important;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
 }
