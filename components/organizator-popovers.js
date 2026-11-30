@@ -49,6 +49,7 @@ class OrganizatorPopover extends HTMLElement {
 
     this.innerHTML = `
       <div class="popover" popover id="${organizer.id}">
+        <button type="button" class="zavrit-popover" popovertarget="${organizer.id}" popovertargetaction="hide" autofocus>Zavřít</button>
         <img class="foto" alt="${organizer.id} v kostýmu" width="150px">
         <h2>${organizer.title}</h2>
         <h3>${organizer.description}</h3>

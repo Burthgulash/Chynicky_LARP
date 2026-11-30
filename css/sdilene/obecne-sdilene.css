@@ -147,6 +147,17 @@ a,
     color: var(--text-clr);
 }
 
+.zavrit-popover {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-inline-start: auto;
+    min-height: 44px;
+    padding-inline: 1em;
+    cursor: pointer;
+}
+
 organizator-popover .foto {
     width: 150px;
     max-width: 100%;
