@@ -116,8 +116,7 @@ class SiteMenu extends HTMLElement {
     group.addEventListener("pointerleave", (event) => {
       if (
         event.pointerType === "mouse" &&
-        !group.classList.contains("submenu-clicked") &&
-        !group.contains(document.activeElement)
+        !group.classList.contains("submenu-clicked")
       ) {
         setExpanded(false);
       }
