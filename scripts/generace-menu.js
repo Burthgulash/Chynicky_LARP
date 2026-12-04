@@ -106,7 +106,8 @@ class SiteMenu extends HTMLElement {
       arrow.setAttribute("aria-expanded", String(open));
     };
     arrow.addEventListener("click", () => {
-      const open = group.classList.toggle("submenu-clicked");
+      const open = !group.classList.contains("submenu-open");
+      group.classList.toggle("submenu-clicked", open);
       setExpanded(open);
     });
     arrow.addEventListener("pointerenter", (event) => {
@@ -115,8 +116,7 @@ class SiteMenu extends HTMLElement {
     group.addEventListener("pointerleave", (event) => {
       if (
         event.pointerType === "mouse" &&
-        !group.classList.contains("submenu-clicked") &&
-        !group.contains(document.activeElement)
+        !group.classList.contains("submenu-clicked")
       ) {
         setExpanded(false);
       }

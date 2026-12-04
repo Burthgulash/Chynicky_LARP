@@ -2,7 +2,11 @@
 <html lang="cs">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="../assets/Ikony-img/favicon.svg">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/Ikony-img/favicon.svg"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Galerie obrázků ze všech akcí" />
     <link rel="stylesheet" href="../css/sdilene/obecne-sdilene.css" />
@@ -11,7 +15,13 @@
     <link rel="stylesheet" href="../css/sdilene/obrazky.css" />
 
     <title>Galerie obrázků</title>
-    <noscript><style>.foto-placeholder { display: none; }</style></noscript>
+    <noscript
+      ><style>
+        .foto-placeholder {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
 
   <body>
@@ -22,7 +32,12 @@
     <h3>Zde budou všechny fotky pořízené na novějších akcích</h3>
     <div class="filtrovani">
       <label hidden for="filtr-akci">Vyberte akci</label>
-      <select class="filtr-select" name="Filtr" id="filtr-akci" aria-label="Vyberte akci">
+      <select
+        class="filtr-select"
+        name="Filtr"
+        id="filtr-akci"
+        aria-label="Vyberte akci"
+      >
         <option disabled selected hidden value="Placeholder">
           Vyberte akci
         </option>
@@ -30,11 +45,14 @@
         <option value="OS2">Ozvěny stínů 2</option>
         <option value="PER">Přes hřebeny</option>
       </select>
-      <button class="filter-button" id="filtrovat-fotky">
-        Filtrovat
-      </button>
+      <button class="filter-button" id="filtrovat-fotky">Filtrovat</button>
     </div>
-    <div class="per-foto foto-galerie" id="foto-galerie" data-gallery aria-busy="true">
+    <div
+      class="per-foto foto-galerie"
+      id="foto-galerie"
+      data-gallery
+      aria-busy="true"
+    >
       <span class="foto-placeholder" aria-hidden="true"></span>
       <span class="foto-placeholder" aria-hidden="true"></span>
       <span class="foto-placeholder" aria-hidden="true"></span>
@@ -46,9 +64,6 @@
     <script src="../components/site-header.js"></script>
     <script src="../scripts/obecny.js"></script>
     <script type="module" src="../scripts/light-modV2.js"></script>
-    <script
-      type="module"
-      src="../scripts/galerie/foto-galerie.js"
-    ></script>
+    <script type="module" src="../scripts/galerie/foto-galerie.js"></script>
   </body>
 </html>

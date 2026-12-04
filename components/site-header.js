@@ -10,11 +10,15 @@ class SiteHeader extends HTMLElement {
 
   disconnectedCallback() {
     this.resizeObserver.disconnect();
-    document.body.style.removeProperty("--site-header-height");
+    document.documentElement.style.removeProperty("--site-header-height");
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    if (this.isConnected && this.querySelector("header") && oldValue !== newValue) {
+    if (
+      this.isConnected &&
+      this.querySelector("header") &&
+      oldValue !== newValue
+    ) {
       this.updateContent(name);
     }
   }
@@ -44,7 +48,8 @@ class SiteHeader extends HTMLElement {
 
   updateContent(name) {
     if (!name || name === "title") {
-      this.querySelector("h1").textContent = this.getAttribute("title") || "LARP";
+      this.querySelector("h1").textContent =
+        this.getAttribute("title") || "LARP";
     }
     if (!name || name === "subtitle") {
       const subtitle = this.getAttribute("subtitle") || "";
@@ -60,7 +65,7 @@ class SiteHeader extends HTMLElement {
 
   updatePageOffset() {
     // CSS handles horizontal layout; only the fixed header's height needs JS.
-    document.body.style.setProperty(
+    document.documentElement.style.setProperty(
       "--site-header-height",
       `${this.querySelector("header").getBoundingClientRect().height}px`,
     );

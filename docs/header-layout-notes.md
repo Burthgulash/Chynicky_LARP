@@ -4,14 +4,14 @@ Aktuální popis doplněn 6. 11. 2026 po přesunu odkazů na proběhlé akce do 
 
 ## Rozdělení práce
 
-| Soubor | Úloha |
-| --- | --- |
-| `components/site-header.js` | Definuje `<site-header>`, vytvoří hlavičku, tlačítko `.menu-toggle` a `<site-menu id="sideMenu">`, měří výšku hlavičky. |
-| `css/sdilene/menu/menu.css` | Rozložení hlavičky, obrázek menu, vysouvání panelu a podnabídky. |
-| `css/sdilene/obecne-sdilene.css` | Odsazení obsahu pod pevnou hlavičkou a proměnné pro témata. |
-| `scripts/generace-menu.js` | ES modul definující `<site-menu>`; sestaví DOM bez `innerHTML` a spravuje panel i podnabídky. |
-| `scripts/obecny.js` | Globální `toggleMenu()` delegující na komponentu, volitelná minimapa a easter egg. |
-| `scripts/light-modV2.js` | Importuje menu, přepíná téma a obrázky ikon a čte i ukládá volbu přímo v `localStorage`. |
+| Soubor                           | Úloha                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `components/site-header.js`      | Definuje `<site-header>`, vytvoří hlavičku, tlačítko `.menu-toggle` a `<site-menu id="sideMenu">`, měří výšku hlavičky. |
+| `css/sdilene/menu/menu.css`      | Rozložení hlavičky, obrázek menu, vysouvání panelu a podnabídky.                                                        |
+| `css/sdilene/obecne-sdilene.css` | Odsazení obsahu pod pevnou hlavičkou a proměnné pro témata.                                                             |
+| `scripts/generace-menu.js`       | ES modul definující `<site-menu>`; sestaví DOM bez `innerHTML` a spravuje panel i podnabídky.                           |
+| `scripts/obecny.js`              | Globální `toggleMenu()` delegující na komponentu, volitelná minimapa a easter egg.                                      |
+| `scripts/light-modV2.js`         | Importuje menu, přepíná téma a obrázky ikon a čte i ukládá volbu přímo v `localStorage`.                                |
 
 Hlavičku nyní používá 13 HTML stránek: kalendář, O nás, Příběhy, Návody, samostatná galerie, archiv a sedm detailů akcí (Hraniční tvrz, Návrat mocného, obě Ozvěny stínů, Přes hřebeny, Z Popelu Kalicha a Za linií). Každá má právě jeden `<site-header>` a jeden import modulu motivu. Komponenta používá běžný DOM bez Shadow DOM; společné CSS přímo styluje její obsah.
 
@@ -54,7 +54,7 @@ grid-template-columns:
 
 Text zabírá druhý sloupec, menu je u pravého okraje třetího. První sloupec je prázdný. Při dostatku místa mají krajní sloupce stejnou šířku a text je uprostřed celé hlavičky. Na úzké obrazovce pravý sloupec zachová 82 px, levý se zmenší až na nulu a text se zalomí. `min-width: 0` a `overflow-wrap: anywhere` brání přetékání dlouhého textu.
 
-`ResizeObserver` sleduje výšku vnitřního `<header>` a zapisuje ji do `--site-header-height` na `<body>`. Společné CSS používá `padding-top: var(--site-header-height, 100px)`. Odsazení reaguje na zalomení textu, změnu atributů nebo písma. JavaScript nepřepočítává vodorovné rozložení.
+`ResizeObserver` sleduje výšku vnitřního `<header>` a zapisuje ji do `--site-header-height` na `<html>`. Kořen stránky při posunu k vybranému odkazu ponechá místo pro hlavičku a dalších 8 px. Společné CSS používá `padding-top: var(--site-header-height, 100px)`. Odsazení reaguje na zalomení textu, změnu atributů nebo písma. JavaScript nepřepočítává vodorovné rozložení.
 
 Komponenty vytvoří vnitřní DOM jen jednou. Změna atributu hlavičky upraví pouze příslušný text nebo obrázek; změna šířky neobnovuje menu. Při změně šířky nebo nadpisu zůstávají otevřený panel, tlačítko tématu i listenery zachované. Při odpojení hlavičky se pozorování ukončí a proměnná výšky odstraní. Menu při odpojení zavře panel a odebere listenery dokumentu; po opětovném připojení zachová své uzly a obsluhu ovládacích prvků. Hlavička při opětovném připojení znovu použije své atributy, včetně počátečního `image`; zdroj obrázku menu tedy může přepsat i ve světlém motivu.
 
@@ -64,8 +64,8 @@ Staré skripty `responsivni-nav.js` a `responzivni-pro-pocitacV2.js` ani styly `
 
 - Panel má šířku 250 px. Zavřený má `right: -250px`, otevřený třídu `.side-menu-open` a `right: 0`. Začíná pod hlavičkou podle `--site-header-height`; jeho výška je `calc(100dvh - var(--site-header-height, 100px))` a `overflow-y: auto` umožňuje posouvat delší nabídku v krátkém okně. Horní odsazení 60 px je součástí této výšky díky společnému `box-sizing: border-box`. Hlavička vytváří `<site-menu>` s atributem `inert`; komponenta přidá roli navigace a přístupný název.
 - Globální `toggleMenu()` jen zavolá `toggle()` komponenty. Její `setOpen()` sjednocuje třídu, `inert`, `aria-expanded` spouštěče a listenery pro kliknutí mimo panel i Escape. Při zavření s fokusem uvnitř panelu vrátí fokus na spouštěč. Kliknutí na odkaz panel také zavře.
-- Podnabídky mají tlačítka `.menu-sipka` s `aria-controls` a `aria-expanded`. Kliknutí je přepne a ponechá otevřené i po odjetí myši; funguje dotykem i klávesami Enter/mezerník. `pointerenter` s `pointerType="mouse"` nabídku otevře. Po opuštění skupiny nebo odchodu fokusu se zavře, pokud není připnutá kliknutím ani používaná myší či fokusem. Rozhodování podle `userAgent` se nepoužívá.
-- DOM odkazů, tlačítek a SVG vzniká přes `createElement`, `createElementNS` a `append`, bez `innerHTML`. Deset odkazů menu se odvozuje od kořene modulu přes `import.meta.url`. Na místním serveru vedou na místní stránky a při nasazení pod `/Chynicky_LARP/` zachovají tento prefix. Kalendář je samostatný odkaz bez podnabídky a šipky; Poslední ortel zatím nemá vlastní stránku. Podnabídka Odehraných LARPů začíná odkazy na Za linií a Z popelu kalicha. Menu nyní neobsahuje odkazy na Návody, samostatnou galerii ani Přes hřebeny.
+- Najetí myší na šipku otevře podnabídku. První kliknutí na šipku takto otevřenou podnabídku zavře. Kliknutí, dotyk, Enter i mezerník přepínají právě viditelný stav a aktualizují `aria-expanded`. Podnabídka otevřená stiskem zůstane otevřená i po odjetí myši. Při pouhém najetí se zavře, jakmile skupinu opustí myš i fokus.
+- DOM odkazů, tlačítek a SVG vzniká přes `createElement`, `createElementNS` a `append`, bez `innerHTML`. Cesty odkazů se odvozují od kořene modulu přes `import.meta.url`. Na místním serveru vedou na místní stránky a při nasazení pod `/Chynicky_LARP/` zachovají tento prefix. Kalendář je samostatný odkaz bez podnabídky a šipky; Poslední ortel zatím nemá vlastní stránku. Podnabídka Odehraných LARPů vede na stejných sedm detailů jako karty archivu, včetně Přes hřebeny. Návody a samostatná galerie jsou dostupné přímo na svých adresách.
 - Modul tématu při spuštění přečte klíč `theme` přímo z `localStorage`. Hodnota `light` použije světlý motiv; chybějící či jiná hodnota a chyba čtení použijí `dark`. Motiv aplikuje třídou na `<body>`.
 - Tlačítko ihned změní vzhled a pokusí se uložit novou volbu do klíče `theme`. Při zablokovaném úložišti dál funguje na současné stránce. Preference se při načtení sdílí mezi stránkami stejného originu v daném prohlížeči; otevřené záložky se průběžně nepřepínají. Klíč zůstal stejný, takže dosavadní produkční volba zůstane zachovaná.
 - `updateIcons()` přepíše zdroj obrázku `.menu-btn` uvnitř spouštěče a všechny obrázky `img[data-name]`. Ikony nepotřebují společné ID. Název bere z `data-name`, příponu z `getImageFormat()` v `scripts/utilities/imgformat.js`. Světlá varianta musí mít název `<data-name>-light.<přípona>`. Po `DOMContentLoaded` aktualizaci zopakuje, aby zahrnul také karty vytvořené renderery po spuštění modulu motivu. Kalendář a návody označují otazník podle obrázku `questionmark.png`, nezávisle na názvu karty nebo organizátorech.

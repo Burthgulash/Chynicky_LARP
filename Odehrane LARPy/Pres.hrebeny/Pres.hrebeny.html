@@ -1,172 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
-
-<head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="../../assets/Ikony-img/favicon.svg">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../css/sdilene/obecne-sdilene.css">
-    <link rel="stylesheet" href="../../css/sdilene/menu/menu.css">
-    <link rel="stylesheet" href="../../css/sdilene/info.css">
-    <link rel="stylesheet" href="../../css/sdilene/obrazky.css">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../../assets/Ikony-img/favicon.svg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/sdilene/obecne-sdilene.css" />
+    <link rel="stylesheet" href="../../css/sdilene/menu/menu.css" />
+    <link rel="stylesheet" href="../../css/sdilene/info.css" />
+    <link rel="stylesheet" href="../../css/sdilene/obrazky.css" />
     <title>Přes hřebeny</title>
-    <noscript><style>.foto-placeholder { display: none; }</style></noscript>
-</head>
+    <noscript
+      ><style>
+        .foto-placeholder {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
 
-<body>
-
-    <site-header title="Přes hřebeny"
-        subtitle="Víkendová akce skládající se z několika menších LARPů z období 2. světové války"
-        image="../../assets/Nav.panel/tri mece final final.png"></site-header>
+  <body>
+    <site-header
+      title="Přes hřebeny"
+      subtitle="Víkendová akce skládající se z několika menších LARPů z období 2. světové války"
+      image="../../assets/Nav.panel/tri mece final final.png"
+    ></site-header>
     <!---->
     <!---->
     <!---->
-    <br>
-    <br>
-    <br>
-    <br>
+    <br />
+    <br />
+    <br />
+    <br />
     <div class="center">
-        <h3 class="">Akce Přes hřebeny byla bez jednoho velkého příběhu na celý víkend. Skládala se z
-            několika aktivit. </h3>
+      <p>
+        Akce Přes hřebeny byla bez jednoho velkého příběhu na celý víkend.
+        Skládala se z několika aktivit.
+      </p>
     </div>
-    <h2 style="display: block;" class="center prihlasit disabled link">
-        AKCE JIŽ PROBĚHLA!
+    <h2 style="display: block" class="center prihlasit disabled link">
+      AKCE JIŽ PROBĚHLA!
     </h2>
     <div class="info">
+      <section class="info-karta">
+        <img
+          data-name="popis-akce"
+          src="../../assets/Ikony-img/popis-akce.png"
+          alt=""
+          width="100px"
+        />
+        <h2>Popis akce</h2>
+        <p>
+          Přes hřebeny byla akce skládající se z několika aktivit. Některé byly
+          komorní, jiné bojové. popis aktivit níže:
+        </p>
+      </section>
+      <section class="info-karta">
+        <img
+          data-name="worker"
+          src="../../assets/Ikony-img/worker.png"
+          alt=""
+          width="100px"
+        />
+        <h2>Organizátoři</h2>
+        <p>
+          Hugo, <br />
+          Kvido, Julie
+          <br />
+          <a href="../../O nas/O nás.html">Více informací zde.</a>
+        </p>
+      </section>
+      <section class="info-karta">
+        <img
+          data-name="pin"
+          src="../../assets/Ikony-img/pin.png"
+          alt=""
+          width="100px"
+        />
+        <h2>Místo</h2>
+        <p>
+          LARP se odehrával na pláních a v lesích v okolí Perninku, v Krušných
+          horách.
+        </p>
+        <div class="toggle-minimap-container">
+          <button
+            id="toggle-minimap"
+            type="button"
+            aria-controls="mini-map"
+            aria-expanded="false"
+          >
+            <span>Zobrazit mapu</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="1.25em"
+              viewBox="0 -960 960 960"
+              width="1.25em"
+              fill="white"
+            >
+              <path
+                d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Zm0-80Z"
+              />
+            </svg>
+          </button>
+        </div>
+        <iframe
+          class="mini-map"
+          id="mini-map"
+          src="https://mapy.com/s/pejegocono"
+          title="Mapa místa akce v Perninku"
+          loading="lazy"
+        ></iframe
+        ><br />
+      </section>
+      <br />
+    </div>
+    <!---->
+    <!--pois aktivit-->
+    <!---->
+    <h2 class="center">Aktivity</h2>
+    <br />
+    <div class="info0">
+      <div class="info">
         <section class="info-karta">
-            <img data-name="popis-akce" src="../../assets/Ikony-img/popis-akce.png"
-                alt="icon" width="100px">
-            <h2>Popis akce</h2>
-            <h3> Přes hřebeny byla akce skládající se z několika aktivit. Některé byly komorní, jiné bojové. popis
-                aktivit níže:
-            </h3>
-
+          <img
+            id
+            src="../../assets/Odehrane LARPy/hranicni.kamen.webp"
+            alt="Hraniční kámen na mýtině před lesem"
+            width="100px"
+          />
+          <h2>List beze jmen</h2>
+          <p>
+            I do odříznuté obce Pernink se donesly veselé noviny o konci války,
+            přináší však s sebou i hořkou pachuť, pachuť ztráty a odloučení.
+            Obecní zastupitelstvo musí vystavit seznam se jmény všech Němců
+            žijících v obci, lidí které několika údery psacího stroje přijdou o
+            své domovy, o sousedy i o živobytí, přijdou tak o celý svůj
+            dosavadní život, tak jak ho znali.
+          </p>
+          <p>
+            List beze jmen je komorní LARP o poválečném odsunu Němců ze Sudet.
+            Každý z hráčů bude mít roli zastupitele na úřadě, a svými
+            rozhodnutími, intrikami a možná i úplatky, bude činit co mu přijde
+            správné či výhodné.
+          </p>
+          <p>Hra trvala 2-3 hodiny<br /></p>
         </section>
         <section class="info-karta">
-            <img data-name="worker" src="../../assets/Ikony-img/worker.png" alt="icon"
-                width="100px">
-            <h2>Organizátoři</h2>
-            <h3>Hugo, <br> Kvido, Julie
-                <br>
-                <a href="../../O nas/O nás.html">Více informací zde.</a>
-            </section>
-            <section class="info-karta">
-                <img data-name="pin" src="../../assets/Ikony-img/pin.png"
-                    alt="icon" width="100px">
-                <h2>Místo</h2>
-                <h3>LARP se odehrával na pláních a v lesích v okolí Perninku, v Krušných horách. 
-                </h3>
-                <div class="toggle-minimap-container">
-                    <button id="toggle-minimap" type="button" aria-controls="mini-map" aria-expanded="false"><span>Zobrazit mapu</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1.25em" viewBox="0 -960 960 960"
-                            width="1.25em" fill="white">
-                            <path
-                                d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Zm0-80Z" />
-                        </svg>
-                    </button>
-                </div>
-                <iframe class="mini-map" id="mini-map"
-                    src="https://mapy.com/s/pejegocono"
-                    title="Mapa místa akce v Perninku" loading="lazy"></iframe><br />
-            </section>
-            <br>
-        </div>
-            <!---->
-            <!--pois aktivit-->
-            <!---->
-            <h2 class="center">Aktivity</h2>
-            <br>
-            <div class="info0">
-                <div class="info">
-            <section class="info-karta">
-                <img id
-                    src="../../assets/Odehrane LARPy/hranicni.kamen.webp"
-                    alt="icon" width="100px">
-                <h2>List beze jmen</h2>
-                <h3> I do odříznuté obce Pernink se donesly veselé noviny o konci války,
-                    přináší však s sebou i
-                    hořkou pachuť, pachuť ztráty a odloučení. Obecní zastupitelstvo musí
-                    vystavit seznam se
-                    jmény všech Němců žijících v obci, lidí které několika údery psacího
-                    stroje přijdou o své
-                    domovy, o sousedy i o živobytí, přijdou tak o celý svůj dosavadní život,
-                    tak jak ho znali.
-                    <br>
-                    <br>
-                    List beze jmen je komorní LARP o poválečném odsunu Němců ze Sudet. Každý
-                    z hráčů bude mít
-                    roli zastupitele na úřadě, a svými rozhodnutími, intrikami a možná i
-                    úplatky, bude činit co
-                    mu přijde správné či výhodné.
-                    <br>
-                    <br>
-                    Hra trvala 2-3 hodiny<br>
-                </h3>
-            </section>
-            <section class="info-karta">
-                <img id
-                    src="../../assets/Odehrane LARPy/PerBoj.webp"
-                    alt="icon" width="100px">
-                <h2>Bojování a střety</h2>
-                <h3> Prostě spustu různých bojů s méně roleplay (nebo i více)
-                    <br>
-                </h3>
-            </section>
-            <section class="info-karta">
-                <img id
-                    src="../../assets/Odehrane%20LARPy/sauersack.webp"
-                    alt="icon" width="100px">
-                <h2>Útěk</h2>
-                <h3>Z nedalekého zajateckého tábora Sauersack uprchlo několik vězňů. Teď se skrývají
-                    v lesích v
-                    Krušnohoří snaží se utéct hlídce.
-                    <br>
-                    Útěk je večerní akce na hodinu až dvě. Hráči budou uprchlíci, někteří i strážci.
-                    <br>
-                    Na akci si vezměte teplé, nejlépe pro vás tmavé oblečky. <br>
-                    Ke hře budou využívány imitace palných zbraní fungující na bázi stlačeného
-                    vzduchu (Nerf a
-                    podobně, ne airsoft)
-                </h3>
-            </section>
-            <section class="info-karta">
-                <img data-name="questionmark"
-                    src="../../assets/Ikony-img/questionmark.png"
-                    alt="icon" width="100px">
-                <h2>Vaše nápady</h2>
-                <h3>Od nejjednoduší hry Městečka Palerma a duelů ve zbrani, až po propracovaný
-                    komorák, nebo
-                    outdorový LARP. Pokud máte nějaký nápad, máte jedinečnou přiležitost ho
-                    zrealizovat. Napište
-                    nám. Fantazii se meze nekladou.
-                </h3>
-            </section>
-        </div>
-        <br>
-        <!---->
-        <!---->
-        <!---->
-        <br>
-        <div class="per-foto" data-gallery data-akce="PER" aria-label="Fotografie z akce Přes hřebeny" aria-busy="true">
-            <!-- Fotky generovany pomoci JavaScriptu v souboru scripts/galerie/foto-galerie.js a z dat scripts/galerie/foto-galerie-data.js-->
-            <span class="foto-placeholder" aria-hidden="true"></span>
-            <span class="foto-placeholder" aria-hidden="true"></span>
-            <span class="foto-placeholder" aria-hidden="true"></span>
-            <span class="foto-placeholder" aria-hidden="true"></span>
-            <span class="foto-placeholder" aria-hidden="true"></span>
-        </div>
-        <noscript>Pro zobrazení fotogalerie povolte JavaScript.</noscript>
-        </div>
-        <h6>Ikony použity na tomto webu jsou od těchto tvůrců: Prettycons, Bercahicon,
-            Vectors tank, Mayor icons,
-            Kiranshastry a Freepic. Děkuji moc!
-        </h6>
+          <img
+            id
+            src="../../assets/Odehrane LARPy/PerBoj.webp"
+            alt="Siluety bojovníků u dřevěné hradby"
+            width="100px"
+          />
+          <h2>Bojování a střety</h2>
+          <p>
+            Prostě spustu různých bojů s méně roleplay (nebo i více)
+            <br />
+          </p>
+        </section>
+        <section class="info-karta">
+          <img
+            id
+            src="../../assets/Odehrane%20LARPy/sauersack.webp"
+            alt="Věž a nízké budovy za oplocením"
+            width="100px"
+          />
+          <h2>Útěk</h2>
+          <p>
+            Z nedalekého zajateckého tábora Sauersack uprchlo několik vězňů. Teď
+            se skrývají v lesích v Krušnohoří snaží se utéct hlídce.
+            <br />
+            Útěk je večerní akce na hodinu až dvě. Hráči budou uprchlíci,
+            někteří i strážci.
+            <br />
+            Na akci si vezměte teplé, nejlépe pro vás tmavé oblečky. <br />
+            Ke hře budou využívány imitace palných zbraní fungující na bázi
+            stlačeného vzduchu (Nerf a podobně, ne airsoft)
+          </p>
+        </section>
+        <section class="info-karta">
+          <img
+            data-name="questionmark"
+            src="../../assets/Ikony-img/questionmark.png"
+            alt=""
+            width="100px"
+          />
+          <h2>Vaše nápady</h2>
+          <p>
+            Od nejjednoduší hry Městečka Palerma a duelů ve zbrani, až po
+            propracovaný komorák, nebo outdorový LARP. Pokud máte nějaký nápad,
+            máte jedinečnou přiležitost ho zrealizovat. Napište nám. Fantazii se
+            meze nekladou.
+          </p>
+        </section>
+      </div>
+      <br />
+      <!---->
+      <!---->
+      <!---->
+      <br />
+      <div
+        class="per-foto"
+        data-gallery
+        data-akce="PER"
+        aria-label="Fotografie z akce Přes hřebeny"
+        aria-busy="true"
+      >
+        <!-- Fotky generovany pomoci JavaScriptu v souboru scripts/galerie/foto-galerie.js a z dat scripts/galerie/foto-galerie-data.js-->
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+      </div>
+      <noscript>Pro zobrazení fotogalerie povolte JavaScript.</noscript>
+    </div>
+    <h6>
+      Ikony použity na tomto webu jsou od těchto tvůrců: Prettycons, Bercahicon,
+      Vectors tank, Mayor icons, Kiranshastry a Freepic. Děkuji moc!
+    </h6>
 
-        <script src="../../components/site-header.js"></script>
-        <script src="../../scripts/obecny.js"></script>
-        <script type="module" src="../../scripts/light-modV2.js"></script>
+    <script src="../../components/site-header.js"></script>
+    <script src="../../scripts/obecny.js"></script>
+    <script type="module" src="../../scripts/light-modV2.js"></script>
 
-        <script type="module" src="../../scripts/galerie/foto-galerie.js"></script>
-</body>
-
+    <script type="module" src="../../scripts/galerie/foto-galerie.js"></script>
+  </body>
 </html>

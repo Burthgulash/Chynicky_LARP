@@ -36,18 +36,25 @@ function updateIcons() {
   const hamburgerSwords = document.querySelector(".menu-btn");
   if (hamburgerSwords) {
     if (isLight) {
-      hamburgerSwords.src =
-        new URL("Nav.panel/tri mece final final-light.png", imageRoot).href;
+      hamburgerSwords.src = new URL(
+        "Nav.panel/tri mece final final-light.png",
+        imageRoot,
+      ).href;
     } else {
-      hamburgerSwords.src =
-        new URL("Nav.panel/tri mece final final.png", imageRoot).href;
+      hamburgerSwords.src = new URL(
+        "Nav.panel/tri mece final final.png",
+        imageRoot,
+      ).href;
     }
   }
   document.querySelectorAll("img[data-name]").forEach((image) => {
     const imgFormat = getImageFormat(image.src); // Get the image format is correct
     const name = image.dataset.name;
     if (isLight) {
-      image.src = new URL(`Ikony-img/${name}-light.${imgFormat}`, imageRoot).href;
+      image.src = new URL(
+        `Ikony-img/${name}-light.${imgFormat}`,
+        imageRoot,
+      ).href;
     } else {
       image.src = new URL(`Ikony-img/${name}.${imgFormat}`, imageRoot).href;
     }
@@ -63,5 +70,8 @@ function updateThemeIcon() {
     imageRoot,
   ).href;
   image.style.marginLeft = isDark ? "0" : "8px";
-  themebtn.setAttribute("aria-label", `Přepnout na ${isDark ? "světlý" : "tmavý"} motiv`);
+  themebtn.setAttribute(
+    "aria-label",
+    `Přepnout na ${isDark ? "světlý" : "tmavý"} motiv`,
+  );
 }
