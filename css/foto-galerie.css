@@ -37,12 +37,26 @@ main {
 }
 
 #otevrit-filtr {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
   height: 44px;
+}
+
+#otevrit-filtr span {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 20px;
+  padding-inline: 5px;
+  border: 1px solid #999;
+  border-radius: 1rem;
+  background: #e5e5e5;
+  color: #222;
+  font-size: 0.875rem;
+  font-weight: bold;
+  line-height: 18px;
 }
 
 #filtr-fotek {
@@ -54,7 +68,8 @@ main {
   max-width: 90vw;
   color: var(--text-clr);
   background: var(--bg-accent-clr);
-  border: 1px solid #ccc;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 15px;
   text-align: left;
 }
 
@@ -145,6 +160,7 @@ html:has(#filtr-fotek:modal) {
   width: min(100%, 32rem);
   max-width: none;
   max-height: none;
+  border-radius: 20px 20px 0 0;
 }
 
 #filtr-fotek::backdrop {
