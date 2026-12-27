@@ -29,37 +29,71 @@
       title="Galerie obrázků"
       image="../assets/Nav.panel/tri mece final final.png"
     ></site-header>
-    <h3>Zde budou všechny fotky pořízené na novějších akcích</h3>
-    <div class="filtrovani">
-      <label hidden for="filtr-akci">Vyberte akci</label>
-      <select
-        class="filtr-select"
-        name="Filtr"
-        id="filtr-akci"
-        aria-label="Vyberte akci"
-      >
-        <option disabled selected hidden value="Placeholder">
-          Vyberte akci
-        </option>
-        <option value="OS1">Ozvěny stínů 1</option>
-        <option value="OS2">Ozvěny stínů 2</option>
-        <option value="PER">Přes hřebeny</option>
-      </select>
-      <button class="filter-button" id="filtrovat-fotky">Filtrovat</button>
-    </div>
-    <div
-      class="per-foto foto-galerie"
-      id="foto-galerie"
-      data-gallery
-      aria-busy="true"
-    >
-      <span class="foto-placeholder" aria-hidden="true"></span>
-      <span class="foto-placeholder" aria-hidden="true"></span>
-      <span class="foto-placeholder" aria-hidden="true"></span>
-      <span class="foto-placeholder" aria-hidden="true"></span>
-      <span class="foto-placeholder" aria-hidden="true"></span>
-    </div>
-    <noscript>Pro zobrazení fotogalerie povolte JavaScript.</noscript>
+    <main>
+      <div class="filtr" hidden>
+        <button
+          type="button"
+          id="otevrit-filtr"
+          aria-label="Filtrovat podle akce"
+          title="Filtrovat podle akce"
+          aria-haspopup="dialog"
+          aria-controls="filtr-fotek"
+          aria-expanded="false"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+            <circle cx="8.5" cy="7" r="2.5" />
+            <circle cx="15.5" cy="17" r="2.5" />
+          </svg>
+          <span hidden aria-hidden="true"></span>
+        </button>
+        <dialog id="filtr-fotek" aria-labelledby="nadpis-filtru">
+          <form class="filtrovani">
+            <div class="hlavicka-filtru">
+              <h2 id="nadpis-filtru">Filtrovat podle akce</h2>
+              <button
+                type="button"
+                class="zavrit-popover"
+                aria-label="Zavřít filtr"
+              ></button>
+            </div>
+            <div class="volby-filtru">
+              <label>
+                <input id="vsechny-akce" type="checkbox" checked autofocus />
+                Všechny akce
+              </label>
+              <div id="filtr-akci"></div>
+            </div>
+            <button
+              type="submit"
+              id="filtrovat-fotky"
+              aria-controls="foto-galerie"
+            >
+              Zobrazit fotky
+            </button>
+          </form>
+        </dialog>
+      </div>
+      <div id="foto-galerie" data-gallery aria-busy="true">
+        <div class="per-foto" aria-hidden="true">
+          <span class="foto-placeholder"></span>
+          <span class="foto-placeholder"></span>
+          <span class="foto-placeholder"></span>
+          <span class="foto-placeholder"></span>
+          <span class="foto-placeholder"></span>
+        </div>
+      </div>
+      <noscript>Pro zobrazení fotogalerie povolte JavaScript.</noscript>
+    </main>
 
     <script src="../components/site-header.js"></script>
     <script src="../scripts/obecny.js"></script>

@@ -1,44 +1,173 @@
-.filtrovani {
-  /* display: flex;
-    flex-wrap: wrap;
-    justify-content: right;
-    align-items: center;
-    gap: 10px; */
-  text-align: right;
-  margin-right: 3%;
-  margin-top: 50px;
-}
-
-.filtrovani select {
-  color: white;
-  width: 130px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 5px;
-  border: none;
-  background-color: #696969;
-  user-select: none;
-}
-
-.filtrovani button {
-  color: white;
-  width: 85px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 5px;
-  border: none;
-  background-color: #696969;
-  user-select: none;
-}
-
-.foto-galerie {
-  margin-top: 20px !important;
-}
-
-h3 {
-  margin-top: 30px !important;
-  color: white;
-  font-size: 20px;
+main {
+  position: relative;
+  margin-block: 0.75rem 3rem;
   text-align: center;
-  font-family: "Times New Roman", Times, serif;
+}
+
+#foto-galerie h2 {
+  margin: 2rem auto 1rem;
+}
+
+#foto-galerie section:first-child h2 {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: calc(5% + 52px);
+  margin-block: 0 0.75rem;
+}
+
+.filtr {
+  position: absolute;
+  right: 5%;
+  top: 0;
+  z-index: 1;
+}
+
+/* Zarovnání na celé sloupce náhledů (300 px) s mezerami 10 px. */
+@supports (width: round(down, 100%, 310px)) {
+  .filtr {
+    --sirka-radku: max(300px, round(down, 90% + 10px, 310px) - 10px);
+    right: max(5%, 50% - var(--sirka-radku) / 2);
+  }
+}
+
+.filtr button {
+  cursor: pointer;
+  font: inherit;
+}
+
+#otevrit-filtr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+}
+
+#filtr-fotek {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto auto;
+  margin: 0;
+  padding: 0;
+  width: 20rem;
+  max-width: 90vw;
+  color: var(--text-clr);
+  background: var(--bg-accent-clr);
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.filtrovani {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--site-header-height, 100px) - 5rem);
+  padding: 0.5rem 1rem 1rem;
+}
+
+.hlavicka-filtru,
+.filtrovani label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hlavicka-filtru {
+  justify-content: space-between;
+  margin-right: -0.5rem;
+}
+
+.hlavicka-filtru h2 {
+  margin: 0;
+}
+
+.hlavicka-filtru .zavrit-popover {
+  position: static;
+  flex-shrink: 0;
+}
+
+.volby-filtru {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.filtrovani label {
+  padding: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.volby-filtru > label {
+  font-weight: bold;
+  border-bottom: 1px solid #ccc;
+}
+
+.filtrovani input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--text-clr);
+  cursor: pointer;
+}
+
+.filtrovani label span {
+  margin-left: auto;
+}
+
+.filtrovani label:hover {
+  background: var(--bg-clr);
+}
+
+.filtr :focus-visible {
+  outline: 2px solid var(--text-clr);
+  outline-offset: 3px;
+}
+
+#filtrovat-fotky {
+  margin-top: 0.75rem;
+  min-height: 44px;
+}
+
+#filtrovat-fotky:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+html:has(#filtr-fotek:modal) {
+  overflow: hidden;
+}
+
+#filtr-fotek:modal {
+  position: fixed;
+  inset: auto 0 0;
+  margin-inline: auto;
+  width: min(100%, 32rem);
+  max-width: none;
+  max-height: none;
+}
+
+#filtr-fotek::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#filtr-fotek:modal .filtrovani {
+  max-height: 90dvh;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+#filtr-fotek:modal label {
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #filtr-fotek:modal {
+    animation: vysunout-filtr 120ms ease-out;
+  }
+}
+
+@keyframes vysunout-filtr {
+  from {
+    transform: translateY(100%);
+  }
 }

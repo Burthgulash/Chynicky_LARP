@@ -1,27 +1,38 @@
-import { fotoGalerieData } from "./foto-galerie-data.js";
+import { alba, fotoGalerieData } from "./foto-galerie-data.js";
 import { hideLightbox } from "./foto-lightbox.js";
 
 const galerie = document.querySelector("[data-gallery]");
-const select = document.getElementById("filtr-akci");
+const verejneFotky = fotoGalerieData.filter((foto) => foto.usedOnSite);
 
 // Data i popisky jsou autorský obsah tohoto repozitáře.
-function zobrazitFotky(akce) {
-  hideLightbox();
-  const fotky = fotoGalerieData.filter(
-    (foto) => foto.akce === akce && foto.usedOnSite,
-  );
-  galerie.innerHTML = fotky
+function nahledy(fotky, zacatek = 0) {
+  return fotky
     .map(
       (foto, index) => `
         <a class="foto-link" href="${foto.original}" style="aspect-ratio: ${foto.width} / ${foto.height}">
             <img class="per-foto-obrazek" src="${foto.src}" alt="${foto.alt}"
                 width="${foto.width}" height="${foto.height}"
-                loading="${index < 3 ? "eager" : "lazy"}" decoding="async">
+                loading="${zacatek + index < 3 ? "eager" : "lazy"}" decoding="async">
         </a>
     `,
     )
     .join("");
-  galerie.setAttribute("aria-busy", "false");
+}
+
+function zobrazitAlba(vybranaAlba) {
+  hideLightbox();
+  let pocet = 0;
+  galerie.innerHTML =
+    vybranaAlba
+      .map(({ nazev, fotky }) => {
+        const obsah = nahledy(fotky, pocet);
+        pocet += fotky.length;
+        return `<section>
+      <h2>${nazev}</h2>
+      <div class="per-foto">${obsah}</div>
+    </section>`;
+      })
+      .join("") || '<p role="status">Zatím tu nejsou žádné fotografie.</p>';
 }
 
 galerie.addEventListener(
@@ -45,21 +56,140 @@ galerie.addEventListener(
   true,
 );
 
-if (select) {
-  // Zachování jednorázového odstranění placeholderu pro Safari/iOS.
-  select.addEventListener(
-    "focus",
-    () => {
-      if (select.options[0]?.disabled) select.remove(0);
-    },
-    { once: true },
+const detail = galerie.dataset.akce;
+if (detail) {
+  const fotky = verejneFotky.filter((foto) =>
+    (foto.detaily ?? [foto.akce]).includes(detail),
   );
-
-  document.getElementById("filtrovat-fotky").addEventListener("click", () => {
-    zobrazitFotky(select.value);
-  });
-  galerie.replaceChildren();
-  galerie.setAttribute("aria-busy", "false");
+  galerie.innerHTML = nahledy(fotky);
 } else {
-  zobrazitFotky(galerie.dataset.akce);
+  const ovladani = document.querySelector(".filtr");
+  const tlacitko = document.getElementById("otevrit-filtr");
+  const odznak = tlacitko.querySelector("span");
+  const panel = document.getElementById("filtr-fotek");
+  const filtr = panel.querySelector("form");
+  const volby = document.getElementById("filtr-akci");
+  const vsechny = document.getElementById("vsechny-akce");
+  const potvrdit = document.getElementById("filtrovat-fotky");
+  const mobil = matchMedia(
+    "(max-width: 640px), (pointer: coarse) and (max-height: 520px)",
+  );
+  const verejnaAlba = alba
+    .map(({ akce, nazev }) => ({
+      akce,
+      nazev,
+      fotky: verejneFotky.filter((foto) => foto.akce === akce),
+    }))
+    .filter((album) => album.fotky.length);
+
+  volby.innerHTML = verejnaAlba
+    .map(
+      ({ akce, nazev, fotky }) =>
+        `<label><input type="checkbox" name="akce" value="${akce}" checked>
+          ${nazev}<span aria-hidden="true">${fotky.length}</span></label>`,
+    )
+    .join("");
+  const policka = volby.querySelectorAll("input");
+
+  function vybranaAlba() {
+    return verejnaAlba.filter((_, index) => policka[index].checked);
+  }
+
+  function aktualizovatVyber() {
+    const vyber = vybranaAlba();
+    vsechny.checked = vyber.length === policka.length;
+    vsechny.indeterminate = vyber.length > 0 && !vsechny.checked;
+    const pocet = vyber.reduce(
+      (soucet, album) => soucet + album.fotky.length,
+      0,
+    );
+    potvrdit.disabled = pocet === 0;
+    potvrdit.textContent = pocet
+      ? `Zobrazit fotky (${pocet})`
+      : "Vyberte alespoň jednu akci";
+  }
+
+  function otevritPanel() {
+    if (mobil.matches) panel.showModal();
+    else panel.show();
+    tlacitko.setAttribute("aria-expanded", "true");
+  }
+
+  tlacitko.addEventListener("click", () => {
+    if (panel.open) return panel.close();
+    // Po zavření bez potvrzení se obnoví naposledy použitý výběr.
+    filtr.reset();
+    aktualizovatVyber();
+    otevritPanel();
+  });
+  panel
+    .querySelector(".zavrit-popover")
+    .addEventListener("click", () => panel.close());
+  panel.addEventListener("close", () => {
+    tlacitko.setAttribute("aria-expanded", String(panel.open));
+  });
+  mobil.addEventListener("change", () => {
+    if (!panel.open) return;
+    panel.close();
+    otevritPanel();
+  });
+  // Kliknutí na pozadí modálního dialogu má jako cíl samotný dialog.
+  document.addEventListener("click", (event) => {
+    if (
+      panel.open &&
+      (event.target === panel || !ovladani.contains(event.target))
+    )
+      panel.close();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (panel.open && !ovladani.contains(event.target)) panel.close();
+  });
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mobil.matches) panel.close();
+  });
+
+  filtr.addEventListener("change", (event) => {
+    if (event.target === vsechny) {
+      for (const policko of policka) policko.checked = vsechny.checked;
+    }
+    aktualizovatVyber();
+  });
+
+  function nacistVyberZAdresy() {
+    const kody = new URLSearchParams(location.search).getAll("akce");
+    const shody = verejnaAlba.filter(({ akce }) => kody.includes(akce));
+    const vyber = shody.length ? shody : verejnaAlba;
+    for (const policko of policka) {
+      policko.defaultChecked = !shody.length || kody.includes(policko.value);
+    }
+    filtr.reset();
+    aktualizovatVyber();
+    odznak.hidden = vsechny.checked;
+    odznak.textContent = vyber.length;
+    tlacitko.setAttribute(
+      "aria-label",
+      vsechny.checked
+        ? "Filtrovat podle akce"
+        : `Filtrovat podle akce, vybráno ${vyber.length} z ${policka.length}`,
+    );
+    panel.close();
+    zobrazitAlba(vyber);
+  }
+
+  filtr.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.delete("akce");
+    if (!vsechny.checked) {
+      for (const album of vybranaAlba())
+        url.searchParams.append("akce", album.akce);
+    }
+    if (url.href === location.href) return panel.close();
+    history.pushState(null, "", url);
+    nacistVyberZAdresy();
+  });
+  window.addEventListener("popstate", nacistVyberZAdresy);
+  ovladani.hidden = verejnaAlba.length === 0;
+  nacistVyberZAdresy();
 }
+galerie.setAttribute("aria-busy", "false");

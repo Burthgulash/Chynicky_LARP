@@ -1,6 +1,47 @@
 const fotoRoot = new URL("../../assets/", import.meta.url);
 
+// Od nejnovější akce po nejstarší. Stejné pořadí má filtr i nadpisy.
+export const alba = [
+  { akce: "ZL", nazev: "Za linií" },
+  { akce: "PER", nazev: "Přes hřebeny" },
+  { akce: "OS2", nazev: "Ozvěny stínů 2" },
+  { akce: "OS1", nazev: "Ozvěny stínů 1" },
+  { akce: "HT", nazev: "Hraniční tvrz" },
+];
+
+// V přehledu má fotka jedno album. Na detailech může být i jinde
+// (společné ubytování) nebo jen v přehledu (fotky z karet archivu).
 const fotoGalerieZdroje = [
+  {
+    akce: "ZL",
+    detaily: [],
+    src: "Odehrane LARPy/nahledy/za-linii.webp",
+    original: "Odehrane LARPy/za-linii.webp",
+    alt: "Na černobílé fotografii přichází hráčka k muži s obálkou u vchodu do kostela.",
+    width: 600,
+    height: 600,
+    usedOnSite: true,
+  },
+  {
+    akce: "HT",
+    detaily: [],
+    src: "Odehrane LARPy/nahledy/Hranicni.tvrz-zaver.foto.webp",
+    original: "Odehrane LARPy/Hranicni.tvrz-zaver.foto.webp",
+    alt: "Pět hráčů s meči a štítem na travnaté mýtině u lesa.",
+    width: 600,
+    height: 600,
+    usedOnSite: true,
+  },
+  {
+    akce: "OS1",
+    detaily: [],
+    src: "Odehrane LARPy/nahledy/ozveny2IL.webp",
+    original: "Kalendar.akci-img/ozveny2IL.webp",
+    alt: "Postava s bílým líčením v tmavém plášti stojí u zasněžených skal.",
+    width: 600,
+    height: 600,
+    usedOnSite: true,
+  },
   {
     akce: "OS2",
     src: "Odehrane LARPy/OS2-Zpetne.foto/webp/OS2-1.webp",
@@ -433,7 +474,35 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
+    akce: "ZL",
+    src: "per-foto/Per6.webp",
+    original: "per-foto/Per6.jpg",
+    alt: "Zasněžená pláň s pásem lesa na obzoru pod modrou oblohou.",
+    width: 600,
+    height: 450,
+    usedOnSite: true,
+  },
+  {
+    akce: "ZL",
+    src: "per-foto/Per7.webp",
+    original: "per-foto/Per7.jpg",
+    alt: "Jednolůžko s modrou přikrývkou u bílé stěny, v čele je otevřený dřevěný regál.",
+    width: 600,
+    height: 450,
+    usedOnSite: true,
+  },
+  {
+    akce: "ZL",
+    src: "per-foto/Per8.webp",
+    original: "per-foto/Per8.jpg",
+    alt: "Pokoj s několika lůžky, malým oknem a modrou přikrývkou na pravé posteli.",
+    width: 600,
+    height: 450,
+    usedOnSite: true,
+  },
+  {
     akce: "PER",
+    detaily: ["ZL", "PER"],
     src: "per-foto/Per9.webp",
     original: "per-foto/Per9.jpg",
     alt: "Dřevěný žebřík vede k vyvýšenému lůžku pod šikmým stropem chalupy.",
@@ -443,6 +512,7 @@ const fotoGalerieZdroje = [
   },
   {
     akce: "PER",
+    detaily: ["ZL", "PER"],
     src: "per-foto/Per10.webp",
     original: "per-foto/Per10.jpg",
     alt: "Společenská místnost s jídelním stolem, lavicemi a kuchyňskou linkou pod schody.",
@@ -452,6 +522,7 @@ const fotoGalerieZdroje = [
   },
   {
     akce: "PER",
+    detaily: ["ZL", "PER"],
     src: "per-foto/Per11.webp",
     original: "per-foto/Per11.jpg",
     alt: "Pohled přes dřevěnou podlahu k bílým skříním, jídelnímu stolu a mikrovlnné troubě.",
@@ -461,6 +532,7 @@ const fotoGalerieZdroje = [
   },
   {
     akce: "PER",
+    detaily: ["ZL", "PER"],
     src: "per-foto/Per12.webp",
     original: "per-foto/Per12.jpg",
     alt: "Dřevěný stůl s dlouhou lavicí pod dvojicí oken v jídelně chalupy.",
@@ -470,6 +542,7 @@ const fotoGalerieZdroje = [
   },
   {
     akce: "PER",
+    detaily: ["ZL", "PER"],
     src: "per-foto/Per13.webp",
     original: "per-foto/Per13.jpg",
     alt: "Zasněžené chalupy se zelenými střechami mezi smrky v Perninku.",
@@ -518,33 +591,6 @@ const fotoGalerieZdroje = [
     src: "per-foto/Per5.webp",
     original: "per-foto/Per5.jpg",
     alt: "Pohled na jídelní kout pod oknem a okraj pohovky s barevným přehozem.",
-    width: 600,
-    height: 450,
-    usedOnSite: false,
-  },
-  {
-    akce: "PER",
-    src: "per-foto/Per6.webp",
-    original: "per-foto/Per6.jpg",
-    alt: "Zasněžená pláň s pásem lesa na obzoru pod modrou oblohou.",
-    width: 600,
-    height: 450,
-    usedOnSite: false,
-  },
-  {
-    akce: "PER",
-    src: "per-foto/Per7.webp",
-    original: "per-foto/Per7.jpg",
-    alt: "Jednolůžko s modrou přikrývkou u bílé stěny, v čele je otevřený dřevěný regál.",
-    width: 600,
-    height: 450,
-    usedOnSite: false,
-  },
-  {
-    akce: "PER",
-    src: "per-foto/Per8.webp",
-    original: "per-foto/Per8.jpg",
-    alt: "Pokoj s několika lůžky, malým oknem a modrou přikrývkou na pravé posteli.",
     width: 600,
     height: 450,
     usedOnSite: false,

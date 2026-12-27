@@ -1,3 +1,29 @@
+# Ověření fotogalerie — 27. 12. 2026
+
+## Filtr pod ikonou
+
+V Chromiu při rozměrech 390 × 844 px začínala první fotka 170 px od horního okraje. Ikona sdílela řádek s nadpisem. Klepnutí otevřelo spodní panel. Při dotykové emulaci 844 × 390 px šlo posouvat seznam akcí i zavřít panel klepnutím mimo něj.
+
+První nadpis zůstal uprostřed a ikona vpravo u okraje řady náhledů. Na počítači se pravý okraj nabídky zarovnal s pravým okrajem ikony. Po sjednocení vzhledu s webem se při šířkách 320, 390 a 1440 px v obou motivech zobrazilo písmo Times New Roman a šedá tlačítka se zaoblením 5 px. Stránka vodorovně nepřetékala. Vysunutí mobilního panelu trvalo 120 ms.
+
+Opětovné kliknutí na ikonu na počítači, křížek, Escape i kliknutí mimo nabídku ji zavřely bez použití rozpracovaných změn. Při zúžení a opětovném rozšíření okna se rozpracovaný výběr zachoval.
+
+## Sdílení výběru v adrese
+
+Po zrušení všech voleb nešlo potvrdit prázdný výběr. Po potvrzení Ozvěn stínů 2 se v adrese objevilo `?akce=OS2`, galerie zobrazila 29 snímků a u ikony číslo 1. Po přidání Za linií se adresa změnila na `?akce=ZL&akce=OS2` a zobrazilo se 33 snímků a číslo 2.
+
+Zpět a Vpřed obnovily fotky i zaškrtnuté volby bez nového načtení stránky. Stejný výběr fungoval po obnovení i přímém otevření odkazu. Zavření bez potvrzení adresu nezměnilo a opakované potvrzení stejného výběru nepřidalo záznam do historie. Volba všech akcí odstranila parametry `akce` a zachovala ostatní parametry i část za `#`.
+
+Opakované a neznámé kódy nepřidaly fotky navíc. Samotný neznámý kód zobrazil všech 57 fotek. Na detailu Přes hřebeny zůstalo i s `?akce=OS2` pět původních snímků.
+
+## Původní rozbalený filtr před úpravou
+
+Na místním HTTP serveru při šířkách 320 a 1440 px v obou motivech se po otevření galerie zobrazilo pět zaškrtnutých alb v pořadí Za linií (4), Přes hřebeny (5), Ozvěny stínů 2 (29), Ozvěny stínů 1 (18) a Hraniční tvrz (1). První tři náhledy měly `loading="eager"`. Po posunutí na konec stránky bylo načteno všech 57 fotek bez vodorovného přetékání.
+
+Po zrušení všech voleb a potvrzení tlačítkem „Filtrovat“ se objevila výzva k výběru. Samotné Za linií zobrazilo 4 snímky, s Přes hřebeny 9 a po obnovení všech akcí opět 57. Při výběru Za linií a Hraniční tvrze přešla v Chromiu 161 šipka z poslední zvětšené fotky prvního alba rovnou na snímek z druhého. Klávesa Escape zavřela okno a fokus se vrátil na původní odkaz.
+
+Na detailu Za linií se z katalogu načetlo původních osm snímků Per6 až Per13 ve stejném pořadí, se stejnými popisy a odkazy. Přes hřebeny zachovalo pět fotek, obě Ozvěny stínů 17 a 29. Přes HTTP se podařilo načíst a dekódovat i všech 62 dvojic náhledů a originálů včetně pěti neveřejných záznamů. Rozměry náhledů souhlasily s katalogem.
+
 # Ověření oprav rozhraní — 10. 11. 2026
 
 ## Změny
