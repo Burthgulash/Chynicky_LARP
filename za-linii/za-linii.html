@@ -13,6 +13,13 @@
       href="../assets/Ikony-img/favicon.svg"
     />
     <title>Za linií</title>
+    <noscript
+      ><style>
+        .foto-placeholder {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
 
   <body>
@@ -244,129 +251,17 @@
       <div
         class="per-foto"
         data-gallery
+        data-akce="ZL"
         aria-label="Fotografie ubytování v Perninku"
+        aria-busy="true"
       >
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per6.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per6.webp"
-            alt="Zasněžená pláň s pásem lesa na obzoru pod modrou oblohou."
-            width="600"
-            height="450"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per7.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per7.webp"
-            alt="Jednolůžko s modrou přikrývkou u bílé stěny, v čele je otevřený dřevěný regál."
-            width="600"
-            height="450"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per8.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per8.webp"
-            alt="Pokoj s několika lůžky, malým oknem a modrou přikrývkou na pravé posteli."
-            width="600"
-            height="450"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per9.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per9.webp"
-            alt="Dřevěný žebřík vede k vyvýšenému lůžku pod šikmým stropem chalupy."
-            width="600"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per10.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per10.webp"
-            alt="Společenská místnost s jídelním stolem, lavicemi a kuchyňskou linkou pod schody."
-            width="600"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per11.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per11.webp"
-            alt="Pohled přes dřevěnou podlahu k bílým skříním, jídelnímu stolu a mikrovlnné troubě."
-            width="600"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per12.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per12.webp"
-            alt="Dřevěný stůl s dlouhou lavicí pod dvojicí oken v jídelně chalupy."
-            width="600"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <a
-          class="foto-link"
-          href="../assets/per-foto/Per13.jpg"
-          style="aspect-ratio: 4 / 3"
-        >
-          <img
-            class="per-foto-obrazek is-loaded"
-            src="../assets/per-foto/Per13.webp"
-            alt="Zasněžené chalupy se zelenými střechami mezi smrky v Perninku."
-            width="600"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
+        <span class="foto-placeholder" aria-hidden="true"></span>
       </div>
+      <noscript>Pro zobrazení fotogalerie povolte JavaScript.</noscript>
       <h6>
         Ikony použity na tomto webu jsou od těchto tvůrců: Prettycons,
         Bercahicon, Vectors tank, Mayor icons, Kiranshastry a Freepic. Děkuji
@@ -380,6 +275,6 @@
     <script src="../components/site-header.js"></script>
     <script src="../scripts/obecny.js"></script>
     <script type="module" src="../scripts/light-modV2.js"></script>
-    <script type="module" src="../scripts/galerie/foto-lightbox.js"></script>
+    <script type="module" src="../scripts/galerie/foto-galerie.js"></script>
   </body>
 </html>

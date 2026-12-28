@@ -42,6 +42,7 @@ class SiteMenu extends HTMLElement {
           ["Hraniční tvrz", "Odehrane LARPy/Hranicni tvrz/Hranicni tvrz.html"],
         ],
       ),
+      this.createLink("Fotogalerie", "foto-galerie/foto-galerie.html"),
     );
 
     const themeButton = document.createElement("button");

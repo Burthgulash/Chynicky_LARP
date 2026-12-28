@@ -1,44 +1,144 @@
-.filtrovani {
-  /* display: flex;
-    flex-wrap: wrap;
-    justify-content: right;
-    align-items: center;
-    gap: 10px; */
-  text-align: right;
-  margin-right: 3%;
-  margin-top: 50px;
-}
-
-.filtrovani select {
-  color: white;
-  width: 130px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 5px;
-  border: none;
-  background-color: #696969;
-  user-select: none;
-}
-
-.filtrovani button {
-  color: white;
-  width: 85px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 5px;
-  border: none;
-  background-color: #696969;
-  user-select: none;
-}
-
-.foto-galerie {
-  margin-top: 20px !important;
-}
-
-h3 {
-  margin-top: 30px !important;
-  color: white;
-  font-size: 20px;
+main {
+  position: relative;
+  margin: 12px 0 3rem;
   text-align: center;
-  font-family: "Times New Roman", Times, serif;
+}
+
+#foto-galerie section:first-child h2 {
+  margin: 0 20% 12px;
+  line-height: 44px;
+}
+
+.filtr {
+  position: absolute;
+  right: 5%;
+  top: 0;
+}
+
+.filtr button {
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+}
+
+#otevrit-filtr {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+
+#otevrit-filtr span {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 20px;
+  border-radius: 10px;
+  background: #e5e5e5;
+  color: #222;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+#filtr-fotek {
+  position: absolute;
+  inset: 50px 0 auto auto;
+  margin: 0;
+  padding: 0;
+  width: 320px;
+  color: inherit;
+  background: var(--bg-accent-clr);
+  border: 1px solid #888;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.filtrovani {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--site-header-height, 100px) - 80px);
+  padding: 8px 16px 16px;
+  gap: 8px;
+}
+
+.hlavicka-filtru,
+.filtrovani label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+}
+
+.hlavicka-filtru h2 {
+  margin: 0 auto 0 0;
+}
+
+.volby-filtru {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.filtrovani label {
+  cursor: pointer;
+}
+
+.volby-filtru > label {
+  font-weight: bold;
+}
+
+.volby-filtru > label:first-child {
+  border-bottom: 1px solid #888;
+}
+
+.filtrovani input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--text-clr);
+}
+
+.filtrovani label span {
+  margin-left: auto;
+}
+
+.filtrovani label:hover {
+  background: var(--bg-clr);
+}
+
+.filtrovani label:has(:disabled),
+#filtrovat-fotky:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+html:has(#filtr-fotek:modal) {
+  overflow: hidden;
+}
+
+#filtr-fotek:modal {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 512px;
+  border-radius: 20px 20px 0 0;
+}
+
+#filtr-fotek::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#filtr-fotek:modal .filtrovani {
+  max-height: 90dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #filtr-fotek:modal {
+    animation: vysunout-filtr 120ms ease-out;
+  }
+}
+
+@keyframes vysunout-filtr {
+  from {
+    transform: translateY(100%);
+  }
 }
