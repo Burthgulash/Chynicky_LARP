@@ -84,6 +84,9 @@ main {
 
 .volby-filtru > label {
   font-weight: bold;
+}
+
+.volby-filtru > label:first-child {
   border-bottom: 1px solid #888;
 }
 
@@ -101,6 +104,7 @@ main {
   background: var(--bg-clr);
 }
 
+.filtrovani label:has(:disabled),
 #filtrovat-fotky:disabled {
   opacity: 0.6;
   cursor: default;

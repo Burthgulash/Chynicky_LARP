@@ -1,12 +1,13 @@
 const fotoRoot = new URL("../../assets/", import.meta.url);
 
-// Od nejnovější akce po nejstarší. Stejné pořadí má filtr i nadpisy.
+// Od nejnovější akce po nejstarší, společné fotky chaty nakonec.
 export const alba = [
   { akce: "ZL", nazev: "Za linií" },
   { akce: "PER", nazev: "Přes hřebeny" },
   { akce: "OS2", nazev: "Ozvěny stínů 2" },
   { akce: "OS1", nazev: "Ozvěny stínů 1" },
   { akce: "HT", nazev: "Hraniční tvrz" },
+  { akce: "CHATA", nazev: "Fotky chaty a okolí" },
 ];
 
 // V přehledu má fotka jedno album. Na detailech může být i jinde
@@ -474,7 +475,8 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "ZL",
+    akce: "CHATA",
+    detaily: ["ZL"],
     src: "per-foto/Per6.webp",
     original: "per-foto/Per6.jpg",
     alt: "Zasněžená pláň s pásem lesa na obzoru pod modrou oblohou.",
@@ -483,7 +485,8 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "ZL",
+    akce: "CHATA",
+    detaily: ["ZL"],
     src: "per-foto/Per7.webp",
     original: "per-foto/Per7.jpg",
     alt: "Jednolůžko s modrou přikrývkou u bílé stěny, v čele je otevřený dřevěný regál.",
@@ -492,7 +495,8 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "ZL",
+    akce: "CHATA",
+    detaily: ["ZL"],
     src: "per-foto/Per8.webp",
     original: "per-foto/Per8.jpg",
     alt: "Pokoj s několika lůžky, malým oknem a modrou přikrývkou na pravé posteli.",
@@ -501,7 +505,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     detaily: ["ZL", "PER"],
     src: "per-foto/Per9.webp",
     original: "per-foto/Per9.jpg",
@@ -511,7 +515,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     detaily: ["ZL", "PER"],
     src: "per-foto/Per10.webp",
     original: "per-foto/Per10.jpg",
@@ -521,7 +525,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     detaily: ["ZL", "PER"],
     src: "per-foto/Per11.webp",
     original: "per-foto/Per11.jpg",
@@ -531,7 +535,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     detaily: ["ZL", "PER"],
     src: "per-foto/Per12.webp",
     original: "per-foto/Per12.jpg",
@@ -541,7 +545,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     detaily: ["ZL", "PER"],
     src: "per-foto/Per13.webp",
     original: "per-foto/Per13.jpg",
@@ -551,7 +555,7 @@ const fotoGalerieZdroje = [
     usedOnSite: true,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     src: "per-foto/Per1.webp",
     original: "per-foto/Per1.jpg",
     alt: "Pohovka s barevnou prošívanou dekou pod poličkou s knihami.",
@@ -560,7 +564,7 @@ const fotoGalerieZdroje = [
     usedOnSite: false,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     src: "per-foto/Per2.webp",
     original: "per-foto/Per2.jpg",
     alt: "Pokoj s dřevěnou podlahou, jídelním koutem, pohovkou a kamny v popředí.",
@@ -569,7 +573,7 @@ const fotoGalerieZdroje = [
     usedOnSite: false,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     src: "per-foto/Per3.webp",
     original: "per-foto/Per3.jpg",
     alt: "Stůl se židlemi mezi dvěma okny, nad ním police s nádobím.",
@@ -578,7 +582,7 @@ const fotoGalerieZdroje = [
     usedOnSite: false,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     src: "per-foto/Per4.webp",
     original: "per-foto/Per4.jpg",
     alt: "Malá kamna na dlažbě před obkládanou stěnou.",
@@ -587,7 +591,7 @@ const fotoGalerieZdroje = [
     usedOnSite: false,
   },
   {
-    akce: "PER",
+    akce: "CHATA",
     src: "per-foto/Per5.webp",
     original: "per-foto/Per5.jpg",
     alt: "Pohled na jídelní kout pod oknem a okraj pohovky s barevným přehozem.",

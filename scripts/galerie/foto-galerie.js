@@ -74,31 +74,35 @@ if (detail) {
   const mobil = matchMedia(
     "(max-width: 640px), (pointer: coarse) and (max-height: 520px)",
   );
-  const verejnaAlba = alba
-    .map(({ akce, nazev }) => ({
-      akce,
-      nazev,
-      fotky: verejneFotky.filter((foto) => foto.akce === akce),
-    }))
-    .filter((album) => album.fotky.length);
+  const nabidka = alba.map(({ akce, nazev }) => ({
+    akce,
+    nazev,
+    fotky: verejneFotky.filter((foto) => foto.akce === akce),
+  }));
+  const verejnaAlba = nabidka.filter((album) => album.fotky.length);
 
-  volby.innerHTML = verejnaAlba
+  volby.innerHTML = nabidka
     .map(
       ({ akce, nazev, fotky }) =>
-        `<label><input type="checkbox" name="akce" value="${akce}" checked>
-          ${nazev}<span aria-hidden="true">${fotky.length}</span></label>`,
+        `<label><input type="checkbox" name="akce" value="${akce}" ${fotky.length ? "checked" : "disabled"}>
+          ${nazev}<span>${fotky.length}</span></label>`,
     )
     .join("");
-  const policka = volby.querySelectorAll("input");
+  const chata = volby.querySelector('input[value="CHATA"]');
+  vsechny.closest("label").before(chata.closest("label"));
+  const polickaAkci = volby.querySelectorAll("input:enabled");
+  const policka = filtr.querySelectorAll('input[name="akce"]:enabled');
 
   function vybranaAlba() {
-    return verejnaAlba.filter((_, index) => policka[index].checked);
+    const kody = new FormData(filtr).getAll("akce");
+    return verejnaAlba.filter(({ akce }) => kody.includes(akce));
   }
 
   function aktualizovatVyber() {
     const vyber = vybranaAlba();
-    vsechny.checked = vyber.length === policka.length;
-    vsechny.indeterminate = vyber.length > 0 && !vsechny.checked;
+    const pocetAkci = volby.querySelectorAll("input:checked").length;
+    vsechny.checked = pocetAkci === polickaAkci.length;
+    vsechny.indeterminate = pocetAkci > 0 && !vsechny.checked;
     const pocet = vyber.reduce(
       (soucet, album) => soucet + album.fotky.length,
       0,
@@ -150,7 +154,7 @@ if (detail) {
 
   filtr.addEventListener("change", (event) => {
     if (event.target === vsechny) {
-      for (const policko of policka) policko.checked = vsechny.checked;
+      for (const policko of polickaAkci) policko.checked = vsechny.checked;
     }
     aktualizovatVyber();
   });
@@ -164,11 +168,11 @@ if (detail) {
     }
     filtr.reset();
     aktualizovatVyber();
-    odznak.hidden = vsechny.checked;
+    odznak.hidden = vyber.length === policka.length;
     odznak.textContent = vyber.length;
     tlacitko.setAttribute(
       "aria-label",
-      vsechny.checked
+      odznak.hidden
         ? "Filtrovat podle akce"
         : `Filtrovat podle akce, vybráno ${vyber.length} z ${policka.length}`,
     );
@@ -180,9 +184,9 @@ if (detail) {
     event.preventDefault();
     const url = new URL(location.href);
     url.searchParams.delete("akce");
-    if (!vsechny.checked) {
-      for (const album of vybranaAlba())
-        url.searchParams.append("akce", album.akce);
+    const vyber = vybranaAlba();
+    if (vyber.length !== policka.length) {
+      for (const album of vyber) url.searchParams.append("akce", album.akce);
     }
     if (url.href === location.href) return panel.close();
     history.pushState(null, "", url);
